@@ -3,17 +3,20 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Novaris Craft — Resmi Site</title>
+  <title>Novaris Craft — Resmi Portal</title>
+  <link rel="icon" type="image/png" href="logo.png" />
   <style>
     :root {
-      --bg: #070d19;
-      --nav: rgba(9, 17, 33, 0.92);
-      --card: #0c172b;
-      --card-2: #101f3a;
-      --border: rgba(56, 189, 248, 0.18);
-      --text: #f1f5f9;
+      --bg: #040812;
+      --bg-2: #081224;
+      --panel: rgba(10, 20, 40, 0.78);
+      --panel-strong: #0b162d;
+      --border: rgba(56, 189, 248, 0.24);
+      --border-glow: rgba(34, 211, 238, 0.65);
+      --text: #f8fafc;
       --muted: #94a3b8;
       --cyan: #22d3ee;
+      --sky: #38bdf8;
       --blue: #2563eb;
       --discord: #5865f2;
       --ok: #22c55e;
@@ -22,143 +25,198 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.5;
+      line-height: 1.55;
       overflow-x: hidden;
     }
 
-    /* Üst Menü */
+    /* Ambient Neon Grid & Glow */
+    .ambient {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      background:
+        radial-gradient(circle at 15% 12%, rgba(34, 211, 238, 0.16), transparent 36%),
+        radial-gradient(circle at 86% 24%, rgba(37, 99, 235, 0.22), transparent 42%),
+        radial-gradient(circle at 50% 95%, rgba(14, 165, 233, 0.12), transparent 45%),
+        var(--bg);
+    }
+    .grid-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      opacity: 0.22;
+      background-image:
+        linear-gradient(to right, rgba(56, 189, 248, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.08) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,0.9), transparent 88%);
+    }
+
+    /* Navbar */
     .topbar {
       position: sticky;
       top: 0;
-      z-index: 50;
-      background: var(--nav);
-      backdrop-filter: blur(12px);
+      z-index: 60;
+      background: rgba(5, 11, 24, 0.82);
+      backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border);
     }
-    .topbar-inner {
-      max-width: 1180px;
+    .container {
+      max-width: 1200px;
       margin: 0 auto;
-      padding: 12px 20px;
+      padding: 0 22px;
+      width: 100%;
+    }
+    .topbar-inner {
+      min-height: 70px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px;
       flex-wrap: wrap;
+      padding: 10px 0;
     }
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
-      font-weight: 800;
-      font-size: 1.08rem;
-      color: #fff;
+      gap: 12px;
       text-decoration: none;
+      color: #fff;
+      font-weight: 800;
+      font-size: 1.12rem;
+      letter-spacing: 0.3px;
     }
-    .wolf-badge {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      display: grid;
-      place-items: center;
-      background: linear-gradient(135deg, rgba(34,211,238,0.22), rgba(37,99,235,0.35));
-      border: 1px solid rgba(34,211,238,0.45);
-      font-weight: 900;
-      color: var(--cyan);
+    .brand img {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 1px solid var(--border-glow);
+      box-shadow: 0 0 18px rgba(34, 211, 238, 0.35);
     }
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 4px;
       flex-wrap: wrap;
     }
-    .nav-links a {
+    .nav-links a, .nav-links button {
+      background: transparent;
+      border: 0;
       color: #cbd5e1;
       text-decoration: none;
       font-size: 0.92rem;
       font-weight: 600;
-      padding: 8px 12px;
-      border-radius: 8px;
-      transition: background 0.15s, color 0.15s;
+      padding: 9px 13px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.16s ease;
     }
-    .nav-links a:hover, .nav-links a.active {
-      background: rgba(34, 211, 238, 0.12);
+    .nav-links a:hover, .nav-links button:hover, .nav-links a.active {
       color: #fff;
+      background: rgba(34, 211, 238, 0.12);
     }
     .top-ip {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      color: #e2e8f0;
-      padding: 8px 14px;
-      border-radius: 10px;
+      gap: 9px;
+      padding: 9px 15px;
+      border-radius: 12px;
+      border: 1px solid rgba(34, 211, 238, 0.38);
+      background: linear-gradient(135deg, rgba(14, 30, 58, 0.92), rgba(10, 20, 42, 0.92));
+      color: #e0f2fe;
       font-size: 0.86rem;
+      font-weight: 600;
       cursor: pointer;
+      transition: 0.16s ease;
+    }
+    .top-ip:hover {
+      border-color: var(--cyan);
+      box-shadow: 0 0 20px rgba(34, 211, 238, 0.25);
     }
     .dot {
       width: 8px;
       height: 8px;
       border-radius: 50%;
       background: var(--ok);
-      box-shadow: 0 0 8px var(--ok);
+      box-shadow: 0 0 10px var(--ok);
     }
 
     /* Hero */
     .hero {
-      position: relative;
-      min-height: 460px;
-      display: flex;
-      align-items: center;
-      background:
-        linear-gradient(90deg, rgba(7, 13, 25, 0.92) 0%, rgba(7, 13, 25, 0.68) 55%, rgba(7, 13, 25, 0.45) 100%),
-        radial-gradient(circle at 78% 45%, rgba(34, 211, 238, 0.28), transparent 45%),
-        linear-gradient(160deg, #0c233b 0%, #163b5c 50%, #091324 100%);
-      border-bottom: 1px solid var(--border);
+      padding: 64px 0 42px;
     }
-    .container {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 0 20px;
-      width: 100%;
+    .hero-box {
+      position: relative;
+      border-radius: 28px;
+      padding: 46px 40px;
+      background:
+        linear-gradient(125deg, rgba(8, 19, 41, 0.95), rgba(12, 34, 68, 0.72) 58%, rgba(6, 14, 30, 0.96));
+      border: 1px solid var(--border);
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55), inset 0 0 60px rgba(34, 211, 238, 0.08);
+      overflow: hidden;
+    }
+    .hero-box::after {
+      content: "";
+      position: absolute;
+      width: 420px;
+      height: 420px;
+      right: -90px;
+      top: -90px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(34, 211, 238, 0.26), transparent 70%);
+      pointer-events: none;
     }
     .hero-grid {
+      position: relative;
+      z-index: 2;
       display: grid;
-      grid-template-columns: 1.35fr 0.65fr;
-      gap: 28px;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 36px;
       align-items: center;
-      padding: 46px 0;
     }
-    .online-pill {
+    .pill-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .pill {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: rgba(12, 23, 43, 0.85);
-      border: 1px solid rgba(34, 211, 238, 0.35);
-      padding: 6px 12px;
+      padding: 6px 13px;
       border-radius: 999px;
-      font-size: 0.85rem;
-      color: #e2e8f0;
-      margin-bottom: 16px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: rgba(12, 26, 52, 0.9);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #bae6fd;
     }
     .hero h1 {
-      font-size: clamp(2.3rem, 5vw, 3.6rem);
-      font-weight: 900;
-      letter-spacing: -0.5px;
-      margin-bottom: 12px;
+      font-size: clamp(2.4rem, 5.2vw, 3.85rem);
+      font-weight: 950;
+      line-height: 1.04;
+      letter-spacing: -1px;
+      margin-bottom: 14px;
+      background: linear-gradient(90deg, #ffffff 0%, #bae6fd 55%, var(--cyan) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
     .hero p {
       color: #cbd5e1;
+      font-size: 1.04rem;
       max-width: 560px;
-      font-size: 1.02rem;
-      margin-bottom: 24px;
+      margin-bottom: 26px;
     }
     .actions {
       display: flex;
-      gap: 12px;
+      gap: 14px;
       flex-wrap: wrap;
       align-items: center;
     }
@@ -166,181 +224,277 @@
       display: inline-flex;
       align-items: center;
       gap: 14px;
-      background: rgba(12, 23, 43, 0.92);
-      border: 1px solid rgba(34, 211, 238, 0.45);
-      border-radius: 12px;
-      padding: 10px 16px;
+      padding: 13px 20px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #06b6d4, #2563eb);
+      color: #fff;
       cursor: pointer;
-      transition: transform 0.12s, border-color 0.12s;
+      border: 0;
+      box-shadow: 0 10px 30px rgba(37, 99, 235, 0.42);
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
     }
-    .ip-card:hover { transform: translateY(-1px); border-color: var(--cyan); }
-    .ip-card small { display: block; color: var(--muted); font-size: 0.75rem; }
-    .ip-card strong { color: var(--cyan); font-family: ui-monospace, monospace; font-size: 0.98rem; }
-
+    .ip-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 36px rgba(34, 211, 238, 0.48);
+    }
+    .ip-card small { display: block; font-size: 0.72rem; opacity: 0.9; text-align: left; }
+    .ip-card strong { font-family: ui-monospace, monospace; font-size: 1rem; letter-spacing: 0.2px; }
     .btn-discord {
       display: inline-flex;
       align-items: center;
       gap: 10px;
+      padding: 16px 24px;
+      border-radius: 16px;
       background: var(--discord);
       color: #fff;
       text-decoration: none;
+      font-weight: 800;
+      font-size: 0.98rem;
+      box-shadow: 0 10px 28px rgba(88, 101, 242, 0.36);
+      transition: transform 0.14s ease, filter 0.14s ease;
+    }
+    .btn-discord:hover { transform: translateY(-2px); filter: brightness(1.08); }
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 15px 20px;
+      border-radius: 16px;
+      background: rgba(15, 29, 58, 0.85);
+      border: 1px solid var(--border);
+      color: #e2e8f0;
       font-weight: 700;
-      padding: 15px 22px;
-      border-radius: 12px;
-      transition: filter 0.15s, transform 0.12s;
+      font-size: 0.95rem;
+      cursor: pointer;
     }
-    .btn-discord:hover { filter: brightness(1.08); transform: translateY(-1px); }
-
-    .hero-stats {
-      margin-top: 18px;
-      color: #cbd5e1;
-      font-size: 0.94rem;
+    .btn-ghost:hover { border-color: var(--cyan); }
+    .meta-row {
+      margin-top: 20px;
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: 0.92rem;
     }
-    .hero-stats strong { color: #fff; font-size: 1.15rem; }
+    .meta-row strong { color: #fff; }
     .toast {
       margin-top: 10px;
-      min-height: 20px;
+      min-height: 22px;
       color: #67e8f9;
-      font-size: 0.88rem;
-    }
-
-    .mascot-box {
-      display: grid;
-      place-items: center;
-      text-align: center;
-      background: radial-gradient(circle, rgba(34, 211, 238, 0.22), transparent 68%);
-      padding: 24px;
-      border-radius: 24px;
-    }
-    .mascot-emblem {
-      width: 190px;
-      height: 190px;
-      border-radius: 36px;
-      display: grid;
-      place-items: center;
-      background: linear-gradient(145deg, rgba(34,211,238,0.18), rgba(37,99,235,0.28));
-      border: 2px solid rgba(34,211,238,0.55);
-      box-shadow: 0 0 45px rgba(34,211,238,0.25);
-      font-size: 4.5rem;
-      font-weight: 900;
-      color: #e0f2fe;
-    }
-    .mascot-box span {
-      margin-top: 12px;
-      font-size: 0.82rem;
-      color: #bae6fd;
-    }
-
-    /* Bölümler */
-    .section { padding: 34px 0; }
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 18px;
-    }
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 16px;
-      margin-top: 18px;
-    }
-    .panel {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 20px;
-    }
-    .panel-title {
-      font-size: 0.96rem;
       font-weight: 700;
-      color: #e2e8f0;
+      font-size: 0.9rem;
+    }
+
+    /* Logo Showcase */
+    .logo-stage {
+      display: grid;
+      place-items: center;
+      position: relative;
+      padding: 14px;
+    }
+    .logo-ring {
+      position: relative;
+      width: 265px;
+      height: 265px;
+      border-radius: 38px;
+      padding: 4px;
+      background: linear-gradient(135deg, var(--cyan), #1d4ed8, #0ea5e9);
+      box-shadow: 0 0 65px rgba(34, 211, 238, 0.38);
+      animation: floaty 4.2s ease-in-out infinite;
+    }
+    .logo-ring img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 34px;
+      display: block;
+      background: #020611;
+    }
+    @keyframes floaty {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+
+    /* Sections */
+    .section { padding: 26px 0; }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .section-head h2 {
+      font-size: 1.55rem;
+      font-weight: 900;
+      letter-spacing: -0.3px;
+    }
+    .section-head p { color: var(--muted); font-size: 0.94rem; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 18px; }
+
+    .card {
+      background: var(--panel);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+    .card:hover { transform: translateY(-3px); border-color: rgba(34, 211, 238, 0.5); }
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 800;
       margin-bottom: 14px;
       padding-bottom: 10px;
       border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
     }
     .feed-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      background: var(--card-2);
-      border: 1px solid rgba(148,163,184,0.12);
-      border-radius: 10px;
       padding: 12px 14px;
+      border-radius: 13px;
+      background: rgba(6, 14, 30, 0.78);
+      border: 1px solid rgba(56, 189, 248, 0.14);
     }
-    .feed-player {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 700;
-      font-size: 0.94rem;
+    .player { display: flex; align-items: center; gap: 11px; font-weight: 700; }
+    .player img { width: 32px; height: 32px; border-radius: 8px; object-fit: cover; border: 1px solid var(--border); }
+    .tag { color: var(--cyan); font-weight: 800; font-size: 0.9rem; }
+    .tag-muted { color: #cbd5e1; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.4px; }
+
+    .mode-badge {
+      font-size: 0.74rem;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(34, 211, 238, 0.14);
+      color: var(--cyan);
+      border: 1px solid rgba(34, 211, 238, 0.35);
     }
-    .head-sq {
-      width: 28px;
-      height: 28px;
-      border-radius: 6px;
-      background: linear-gradient(135deg, #c28868, #7c4d35);
-      border: 1px solid rgba(255,255,255,0.2);
+    .price { font-size: 1.65rem; font-weight: 900; color: #fff; margin: 10px 0 12px; }
+    .price span { font-size: 0.86rem; color: var(--muted); font-weight: 600; }
+    .perk-list { list-style: none; color: #cbd5e1; font-size: 0.92rem; display: grid; gap: 7px; margin-bottom: 18px; }
+    .btn-select {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(34, 211, 238, 0.45);
+      background: rgba(34, 211, 238, 0.14);
+      color: #fff;
+      font-weight: 800;
+      cursor: pointer;
+      transition: 0.15s ease;
     }
-    .tag-blue { color: var(--cyan); font-weight: 700; font-size: 0.88rem; }
-    .tag-sub { color: var(--muted); font-size: 0.78rem; text-transform: uppercase; }
+    .btn-select:hover { background: var(--cyan); color: #04101f; }
 
     /* Discord Banner */
     .dc-banner {
-      margin: 18px 0 38px;
-      border-radius: 18px;
-      padding: 36px 34px;
+      margin: 34px 0 46px;
+      border-radius: 26px;
+      padding: 38px 36px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 24px;
       flex-wrap: wrap;
       background:
-        linear-gradient(110deg, rgba(16, 31, 66, 0.96), rgba(37, 63, 148, 0.88)),
-        var(--card-2);
-      border: 1px solid rgba(88, 101, 242, 0.45);
+        linear-gradient(115deg, rgba(13, 28, 61, 0.95), rgba(37, 99, 235, 0.35) 55%, rgba(88, 101, 242, 0.42));
+      border: 1px solid rgba(99, 102, 241, 0.5);
     }
-    .dc-banner h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); margin-bottom: 8px; }
-    .dc-banner p { color: #dbeafe; max-width: 620px; font-size: 0.96rem; }
+    .dc-banner h2 { font-size: clamp(1.6rem, 3.2vw, 2.2rem); margin-bottom: 8px; }
+    .dc-banner p { color: #dbeafe; max-width: 640px; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(2, 6, 17, 0.78);
+      backdrop-filter: blur(8px);
+      display: none;
+      place-items: center;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: grid; }
+    .modal {
+      width: 100%;
+      max-width: 480px;
+      background: var(--panel-strong);
+      border: 1px solid var(--border-glow);
+      border-radius: 22px;
+      padding: 26px;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.7);
+    }
+    .modal h3 { font-size: 1.3rem; margin-bottom: 8px; }
+    .modal p { color: var(--muted); font-size: 0.92rem; margin-bottom: 16px; }
+    .field { display: grid; gap: 6px; margin-bottom: 12px; }
+    .field label { font-size: 0.85rem; color: #cbd5e1; font-weight: 700; }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: #060e1e;
+      color: #fff;
+      font-family: inherit;
+    }
+    .modal-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 14px; }
 
     /* Footer */
     footer {
-      background: #060b14;
       border-top: 1px solid var(--border);
-      padding: 40px 0 28px;
+      background: rgba(4, 9, 20, 0.92);
+      padding: 42px 0 30px;
       color: var(--muted);
       font-size: 0.9rem;
     }
-    .footer-grid {
-      display: grid;
-      grid-template-columns: 1.6fr 1fr 1fr;
-      gap: 24px;
-      margin-bottom: 24px;
+    .footer-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 26px; margin-bottom: 24px; }
+    .footer-grid h4 { color: #e2e8f0; font-size: 0.84rem; margin-bottom: 10px; letter-spacing: 0.6px; }
+    .footer-grid a, .footer-grid button {
+      display: block;
+      width: fit-content;
+      background: none;
+      border: 0;
+      padding: 0;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      margin-bottom: 7px;
+      cursor: pointer;
     }
-    .footer-grid h4 { color: #e2e8f0; font-size: 0.85rem; margin-bottom: 10px; letter-spacing: 0.5px; }
-    .footer-grid a { display: block; color: var(--muted); text-decoration: none; margin-bottom: 6px; }
-    .footer-grid a:hover { color: #fff; }
-    .copy-bottom { border-top: 1px solid rgba(148,163,184,0.12); padding-top: 16px; font-size: 0.82rem; }
+    .footer-grid a:hover, .footer-grid button:hover { color: var(--cyan); }
+    .copy-bottom { border-top: 1px solid rgba(148,163,184,0.14); padding-top: 16px; font-size: 0.82rem; }
 
-    @media (max-width: 860px) {
+    @media (max-width: 900px) {
       .hero-grid { grid-template-columns: 1fr; }
+      .hero-box { padding: 30px 22px; }
+      .logo-ring { width: 210px; height: 210px; }
       .footer-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
+  <div class="ambient"></div>
+  <div class="grid-overlay"></div>
+
   <header class="topbar">
-    <div class="topbar-inner">
+    <div class="container topbar-inner">
       <a class="brand" href="#">
-        <span class="wolf-badge">NC</span>
+        <img src="logo.png" alt="Novaris Craft" />
         <span>Novaris Craft</span>
       </a>
       <nav class="nav-links">
         <a class="active" href="#">Ana Sayfa</a>
-        <a href="https://novariscraftt.blokhan.com" target="_blank" rel="noreferrer">Mağaza</a>
-        <a href="https://novariscraftt.blokhan.com" target="_blank" rel="noreferrer">Kredi Yükle</a>
-        <a href="#discord">Yetkili Başvuru</a>
-        <a href="#modlar">Diğer</a>
+        <a href="#magaza">Mağaza</a>
+        <button type="button" onclick="openModal('kredi')">Kredi Yükle</button>
+        <button type="button" onclick="openModal('basvuru')">Yetkili Başvuru</button>
+        <a href="#modlar">Oyun Modları</a>
       </nav>
       <button class="top-ip" type="button" onclick="copyIp()">
         <span class="dot"></span>
@@ -351,37 +505,46 @@
 
   <section class="hero">
     <div class="container">
-      <div class="hero-grid">
-        <div>
-          <div class="online-pill">
-            <span class="dot"></span>
-            <span id="online-count">0 oyuncu çevrimiçi</span>
-          </div>
-          <h1>Novaris Craft</h1>
-          <p>
-            Özel sistemleri, aktif etkinlikleri ve kesintisiz performansıyla öne çıkan
-            Novaris Craft'ta yerini al. IP adresini kopyala ve mücadeleye başla.
-          </p>
-          <div class="actions">
-            <div class="ip-card" onclick="copyIp()">
-              <span>▶</span>
-              <div>
-                <small>Sunucu adresi</small>
-                <strong id="ip-text">novariscraft.mangoohost.live</strong>
-              </div>
-              <span>📋</span>
+      <div class="hero-box">
+        <div class="hero-grid">
+          <div>
+            <div class="pill-row">
+              <span class="pill"><span class="dot"></span><span id="online-count">0 oyuncu çevrimiçi</span></span>
+              <span class="pill">1.21.4 – 1.21.11</span>
+              <span class="pill">Yüksek TPS</span>
             </div>
-            <a class="btn-discord" href="https://discord.gg/XCDTTQDfeR" target="_blank" rel="noreferrer">
-              Discord'a Katıl
-            </a>
+            <h1>Novaris Craft</h1>
+            <p>
+              Özel silah sistemleri, dengeli ekonomi, aktif moderasyon ve kesintisiz
+              performansla BoxPvP, BoxMining ve SMP deneyimini tek çatıda yaşa.
+            </p>
+            <div class="actions">
+              <button class="ip-card" type="button" onclick="copyIp()">
+                <span>▶</span>
+                <div>
+                  <small>Sunucu Adresi (Kopyala)</small>
+                  <strong>novariscraft.mangoohost.live</strong>
+                </div>
+                <span>📋</span>
+              </button>
+              <a class="btn-discord" href="https://discord.gg/XCDTTQDfeR" target="_blank" rel="noreferrer">
+                Discord'a Katıl
+              </a>
+              <button class="btn-ghost" type="button" onclick="openModal('kurallar')">Kurallar</button>
+            </div>
+            <div class="meta-row">
+              <span><strong>11</strong> Kayıtlı Oyuncu</span>
+              <span><strong>0 Lag</strong> Optimize Altyapı</span>
+              <span><strong>7/24</strong> Destek</span>
+            </div>
+            <div class="toast" id="toast"></div>
           </div>
-          <div class="hero-stats"><strong>11</strong> Kayıtlı Oyuncu • 1.21.4 – 1.21.11</div>
-          <div class="toast" id="toast"></div>
-        </div>
 
-        <div class="mascot-box">
-          <div class="mascot-emblem">🐺</div>
-          <span>İstersen kendi kurt logonu repoya <code>logo.png</code> olarak atıp buraya bağlayabilirsin.</span>
+          <div class="logo-stage">
+            <div class="logo-ring">
+              <img src="logo.png" alt="Novaris Craft Kurt Logosu" />
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -390,34 +553,83 @@
   <main class="container">
     <section class="section">
       <div class="grid-2">
-        <div class="panel">
-          <div class="panel-title">Son Kredi Yükleyenler</div>
+        <div class="card">
+          <div class="card-title"><span>Son Kredi Yükleyenler</span><span class="mode-badge">CANLI</span></div>
           <div class="feed-row">
-            <div class="feed-player"><span class="head-sq"></span><span>FalconR7</span></div>
-            <span class="tag-blue">1.000 kredi</span>
+            <div class="player"><img src="logo.png" alt="FalconR7" /><span>FalconR7</span></div>
+            <span class="tag">1.000 kredi</span>
           </div>
         </div>
-        <div class="panel">
-          <div class="panel-title">Son Mağaza Alışverişleri</div>
+        <div class="card">
+          <div class="card-title"><span>Son Mağaza Alışverişleri</span><span class="mode-badge">TESLİM</span></div>
           <div class="feed-row">
-            <div class="feed-player"><span class="head-sq"></span><span>FalconR7</span></div>
-            <span class="tag-sub">KİT KASA ANAHTARI</span>
+            <div class="player"><img src="logo.png" alt="FalconR7" /><span>FalconR7</span></div>
+            <span class="tag-muted">KİT KASA ANAHTARI</span>
           </div>
         </div>
       </div>
+    </section>
 
-      <div class="grid-3" id="modlar">
-        <div class="panel">
-          <div class="panel-title">BoxPvP</div>
-          <p style="color:var(--muted);font-size:0.92rem;">Özel yetenekli kılıçlar, arena dengesi ve akıcı PvP.</p>
+    <section class="section" id="modlar">
+      <div class="section-head">
+        <div>
+          <h2>Oyun Modları</h2>
+          <p>Her oyun tarzına göre özelleştirilmiş arenalar ve sistemler.</p>
         </div>
-        <div class="panel">
-          <div class="panel-title">BoxMining</div>
-          <p style="color:var(--muted);font-size:0.92rem;">Kademeli maden alanları, yükseltmeler ve kasalar.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-title"><span>BoxPvP</span><span class="mode-badge">REKABETÇİ</span></div>
+          <p style="color:var(--muted);">Özel yetenekli kılıçlar, klan savaşları, 1v1 düellolar ve akıcı PvP dengesi.</p>
         </div>
-        <div class="panel">
-          <div class="panel-title">SMP</div>
-          <p style="color:var(--muted);font-size:0.92rem;">Uzun soluklu hayatta kalma, ticaret ve etkinlikler.</p>
+        <div class="card">
+          <div class="card-title"><span>BoxMining</span><span class="mode-badge">GELİŞİM</span></div>
+          <p style="color:var(--muted);">Kademeli maden alanları, yükseltmeler, kasalar ve haftalık sıralama ödülleri.</p>
+        </div>
+        <div class="card">
+          <div class="card-title"><span>SMP</span><span class="mode-badge">TOPLULUK</span></div>
+          <p style="color:var(--muted);">Uzun soluklu hayatta kalma, oyuncu ticareti, klanlar ve özel etkinlikler.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="magaza">
+      <div class="section-head">
+        <div>
+          <h2>Mağaza &amp; Paketler</h2>
+          <p>Paket seçip Discord biletinden oyuncu adını yazarak hızlı teslimat alabilirsin.</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-title"><span>Novaris VIP</span><span class="mode-badge">POPÜLER</span></div>
+          <div class="price">150₺ <span>/ ay</span></div>
+          <ul class="perk-list">
+            <li>• Özel sohbet ve tab etiketi</li>
+            <li>• Haftalık VIP kasa anahtarı</li>
+            <li>• Genişletilmiş kit erişimi</li>
+          </ul>
+          <button class="btn-select" type="button" onclick="openModal('kredi', 'Novaris VIP')">Paket Detayı</button>
+        </div>
+        <div class="card">
+          <div class="card-title"><span>Kasa Anahtarı x5</span><span class="mode-badge">BOX</span></div>
+          <div class="price">90₺ <span>/ paket</span></div>
+          <ul class="perk-list">
+            <li>• Nadir silah ve zırh şansı</li>
+            <li>• Ekstra kredi ve kozmetik dropları</li>
+            <li>• Anında envanter teslimi</li>
+          </ul>
+          <button class="btn-select" type="button" onclick="openModal('kredi', 'Kasa Anahtarı x5')">Paket Detayı</button>
+        </div>
+        <div class="card">
+          <div class="card-title"><span>1.000 Kredi</span><span class="mode-badge">EKONOMİ</span></div>
+          <div class="price">120₺ <span>/ bakiye</span></div>
+          <ul class="perk-list">
+            <li>• Oyun içi mağazada serbest harcama</li>
+            <li>• Klan yükseltme desteği</li>
+            <li>• Etkinlik bonusları</li>
+          </ul>
+          <button class="btn-select" type="button" onclick="openModal('kredi', '1.000 Kredi')">Paket Detayı</button>
         </div>
       </div>
     </section>
@@ -426,9 +638,8 @@
       <div>
         <h2>Discord sunucumuza katıl</h2>
         <p>
-          En yeni duyurular, ön gösterimler, etkinlikler ve destek talepleri Discord
-          sunucumuzda seni bekliyor. Diğer oyuncularla tanış, birlikte oynayacak arkadaşlar
-          bul ve hiçbir fırsatı kaçırma!
+          Duyurular, çekilişler, destek biletleri ve yetkili başvuruları için Discord
+          topluluğumuzda yerini al.
         </p>
       </div>
       <a class="btn-discord" href="https://discord.gg/XCDTTQDfeR" target="_blank" rel="noreferrer">
@@ -441,46 +652,102 @@
     <div class="container">
       <div class="footer-grid">
         <div>
-          <div class="brand" style="margin-bottom:10px;">
-            <span class="wolf-badge">NC</span>
+          <a class="brand" href="#" style="margin-bottom:10px;">
+            <img src="logo.png" alt="Novaris Craft" />
             <span>Novaris Craft</span>
-          </div>
-          <p>Özel sistemleri, aktif etkinlikleri ve kesintisiz performansıyla öne çıkan Novaris Craft'ta yerini al.</p>
+          </a>
+          <p>Yüksek TPS, özel sistemler ve aktif topluluk ile yeni nesil Minecraft deneyimi.</p>
         </div>
         <div>
-          <h4>SOSYAL MEDYA</h4>
-          <a href="https://discord.gg/XCDTTQDfeR" target="_blank" rel="noreferrer">Discord</a>
-          <a href="https://novariscraftt.blokhan.com" target="_blank" rel="noreferrer">Mağaza</a>
+          <h4>TOPLULUK</h4>
+          <a href="https://discord.gg/XCDTTQDfeR" target="_blank" rel="noreferrer">Discord Sunucusu</a>
+          <button type="button" onclick="openModal('basvuru')">Yetkili Başvuru</button>
+          <button type="button" onclick="openModal('kurallar')">Sunucu Kuralları</button>
         </div>
         <div>
-          <h4>SUNUCU</h4>
+          <h4>HIZLI ERİŞİM</h4>
           <a href="#">Ana Sayfa</a>
           <a href="#modlar">Oyun Modları</a>
+          <a href="#magaza">Mağaza Paketleri</a>
         </div>
       </div>
       <div class="copy-bottom">Novaris Craft &copy; 2026 — Tüm hakları saklıdır.</div>
     </div>
   </footer>
 
+  <!-- Modal -->
+  <div class="modal-backdrop" id="modal-backdrop" onclick="closeModal(event)">
+    <div class="modal" onclick="event.stopPropagation()">
+      <h3 id="modal-title">Bilgi</h3>
+      <p id="modal-desc"></p>
+      <div id="modal-body"></div>
+      <div class="modal-actions">
+        <button class="btn-ghost" style="padding:10px 16px;" type="button" onclick="hideModal()">Kapat</button>
+        <a class="btn-discord" style="padding:10px 18px;border-radius:12px;" href="https://discord.gg/XCDTTQDfeR" target="_blank" rel="noreferrer">Discord'da Aç</a>
+      </div>
+    </div>
+  </div>
+
   <script>
+    const SERVER_IP = "novariscraft.mangoohost.live";
+
     function copyIp() {
-      const ip = "novariscraft.mangoohost.live";
       const toast = document.getElementById("toast");
-      navigator.clipboard.writeText(ip).then(() => {
-        toast.textContent = "IP kopyalandı: " + ip;
+      navigator.clipboard.writeText(SERVER_IP).then(() => {
+        toast.textContent = "IP kopyalandı: " + SERVER_IP;
       }).catch(() => {
-        toast.textContent = "Manuel kopyala: " + ip;
+        toast.textContent = "Manuel kopyala: " + SERVER_IP;
       });
     }
 
-    fetch("https://api.mcsrvstat.us/3/novariscraft.mangoohost.live")
+    function openModal(type, item = "") {
+      const backdrop = document.getElementById("modal-backdrop");
+      const title = document.getElementById("modal-title");
+      const desc = document.getElementById("modal-desc");
+      const body = document.getElementById("modal-body");
+
+      if (type === "kredi") {
+        title.textContent = item ? `${item} — Teslimat Bilgisi` : "Kredi & Paket Yükleme";
+        desc.textContent = "Harici yönlendirme olmadan Discord bilet sistemi üzerinden oyuncu adını belirterek işlem yapabilirsin.";
+        body.innerHTML = `
+          <div class="field"><label>Minecraft Kullanıcı Adı</label><input type="text" placeholder="Örn: FalconR7" /></div>
+          <div class="field"><label>Seçili Ürün</label><input type="text" value="${item || "Kredi Paketi"}" readonly /></div>
+        `;
+      } else if (type === "basvuru") {
+        title.textContent = "Yetkili Başvuru Formu";
+        desc.textContent = "Başvuru taslağını doldurup Discord üzerinden yetkililere iletebilirsin.";
+        body.innerHTML = `
+          <div class="field"><label>Kullanıcı Adı / Yaş</label><input type="text" placeholder="Örn: FalconR7 / 16" /></div>
+          <div class="field"><label>Pozisyon</label><select><option>Rehber</option><option>Moderatör</option><option>Builder</option></select></div>
+          <div class="field"><label>Kısa Not</label><textarea rows="3" placeholder="Deneyimlerinden kısaca bahset..."></textarea></div>
+        `;
+      } else {
+        title.textContent = "Novaris Craft Kuralları";
+        desc.textContent = "Adil ve akıcı bir oyun ortamı için temel kurallar:";
+        body.innerHTML = `
+          <ul class="perk-list">
+            <li>• Hile, makro ve bug kullanımı kalıcı ceza sebebidir.</li>
+            <li>• Sohbette reklam, ağır küfür ve spam engellenir.</li>
+            <li>• Yetkili kararlarına saygı gösterilmelidir.</li>
+          </ul>
+        `;
+      }
+      backdrop.classList.add("open");
+    }
+
+    function hideModal() {
+      document.getElementById("modal-backdrop").classList.remove("open");
+    }
+    function closeModal(e) {
+      if (e.target.id === "modal-backdrop") hideModal();
+    }
+
+    fetch("https://api.mcsrvstat.us/3/" + SERVER_IP)
       .then(r => r.json())
       .then(data => {
         const el = document.getElementById("online-count");
         if (data && data.online && data.players) {
           el.textContent = data.players.online + " oyuncu çevrimiçi";
-        } else {
-          el.textContent = "0 oyuncu çevrimiçi";
         }
       })
       .catch(() => {});
