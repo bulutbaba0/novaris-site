@@ -3,88 +3,104 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Novaris Craft — Resmi Portal</title>
+  <title>Novaris Craft — Resmi Web Portalı</title>
   <style>
     :root {
-      --bg:#040a14; --surface:rgba(8,20,38,0.92); --surface-2:#0d213d;
-      --accent:#22d3ee; --secondary:#14b8a6; --border:rgba(34,211,238,0.25);
-      --text:#f8fafc; --muted:#94a3b8; --discord:#5865f2; --ok:#22c55e;
-      --font:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+      --bg:#090912; --surface:#121222; --surface-2:#19192e;
+      --accent:#8b5cf6; --secondary:#6366f1; --border:rgba(139,92,246,0.28);
+      --text:#f8fafc; --muted:#94a3b8; --discord:#5865f2;
+      --font:"Plus Jakarta Sans","Segoe UI",system-ui,sans-serif;
     }
     * { box-sizing:border-box; margin:0; padding:0; }
     body {
-      font-family:var(--font); color:var(--text); min-height:100vh; line-height:1.55;
+      font-family:var(--font); color:var(--text); min-height:100vh;
       background:
-        radial-gradient(circle at 82% 8%, rgba(20,184,166,0.24), transparent 40%),
-        radial-gradient(circle at 12% 24%, rgba(34,211,238,0.16), transparent 42%),
-        var(--bg);
+        radial-gradient(circle at 50% 0%, rgba(124,58,237,0.22), transparent 45%),
+        linear-gradient(180deg,#090912 0%,#0b0b18 100%);
       background-size:cover; background-position:center; background-attachment:fixed;
     }
-    .container { max-width:1220px; margin:0 auto; padding:0 20px; }
-    .ticker { background:linear-gradient(90deg,#062b38,#0c4a6e,#062b38); border-bottom:1px solid var(--border); padding:7px 14px; text-align:center; font-size:0.84rem; color:#cffafe; font-weight:700; }
-    header.topbar { position:sticky; top:0; z-index:90; background:rgba(4,11,22,0.92); backdrop-filter:blur(14px); border-bottom:1px solid rgba(148,163,184,0.16); }
-    .nav-inner { min-height:68px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; padding:8px 0; }
-    .brand { display:flex; align-items:center; gap:10px; font-weight:900; color:#fff; cursor:pointer; text-decoration:none; }
-    .brand img { width:40px; height:40px; border-radius:11px; object-fit:cover; border:1px solid var(--accent); }
-    .nav-links { display:flex; align-items:center; gap:4px; flex-wrap:wrap; }
-    .nav-btn { background:none; border:0; color:#cbd5e1; font-weight:600; font-size:0.9rem; padding:8px 12px; border-radius:9px; cursor:pointer; }
-    .nav-btn:hover, .nav-btn.active { background:rgba(34,211,238,0.16); color:#fff; }
+    .ticker { background:#141029; border-bottom:1px solid rgba(255,255,255,0.08); padding:7px 14px; text-align:center; font-size:0.82rem; color:#ddd6fe; font-weight:600; }
+    header.topbar { position:sticky; top:0; z-index:90; background:rgba(11,11,22,0.92); backdrop-filter:blur(14px); border-bottom:1px solid rgba(255,255,255,0.08); }
+    .container { max-width:1200px; margin:0 auto; padding:0 20px; }
+    .nav-inner { min-height:70px; display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; }
+    .brand { display:flex; align-items:center; gap:10px; font-weight:900; text-decoration:none; color:#fff; cursor:pointer; }
+    .brand img { width:38px; height:38px; border-radius:10px; object-fit:cover; }
+    .nav-links { display:flex; align-items:center; gap:2px; flex-wrap:wrap; }
+    .nav-btn { background:none; border:0; color:#cbd5e1; font-size:0.78rem; font-weight:800; letter-spacing:0.06em; text-transform:uppercase; padding:9px 11px; border-radius:8px; cursor:pointer; }
+    .nav-btn:hover, .nav-btn.active { color:#fff; background:rgba(139,92,246,0.2); }
     .nav-right { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
-    .chip { display:inline-flex; align-items:center; gap:8px; background:var(--surface-2); border:1px solid var(--border); color:#e2e8f0; padding:7px 13px; border-radius:999px; font-size:0.84rem; font-weight:700; cursor:pointer; text-decoration:none; }
-    .dot { width:8px; height:8px; border-radius:50%; background:var(--ok); box-shadow:0 0 8px var(--ok); }
-    .btn-acc { background:linear-gradient(135deg,var(--secondary),var(--accent)); color:#041019; border:0; border-radius:10px; padding:9px 15px; font-weight:900; cursor:pointer; text-decoration:none; }
+    .btn-dc { background:var(--discord); color:#fff; border:0; border-radius:8px; padding:9px 14px; font-size:0.78rem; font-weight:800; text-decoration:none; text-transform:uppercase; }
+    .btn-ip { background:linear-gradient(90deg,var(--secondary),var(--accent)); color:#fff; border:0; border-radius:8px; padding:9px 14px; font-size:0.78rem; font-weight:800; cursor:pointer; }
+    .btn-auth { background:var(--surface-2); color:#fff; border:1px solid var(--border); border-radius:8px; padding:8px 13px; font-size:0.8rem; font-weight:700; text-decoration:none; cursor:pointer; }
 
-    .hero { margin:22px 0; border-radius:24px; padding:42px 34px; display:grid; grid-template-columns:1.25fr 0.75fr; gap:28px; align-items:center; background:linear-gradient(125deg,rgba(6,23,43,0.94),rgba(11,65,82,0.72),rgba(5,17,32,0.96)); border:1px solid var(--border); }
-    .hero h1 { font-size:clamp(2.2rem,5vw,3.5rem); font-weight:950; margin:10px 0; }
-    .hero p { color:#cbd5e1; max-width:560px; margin-bottom:20px; }
-    .hero-logo { width:230px; height:230px; border-radius:28px; object-fit:cover; justify-self:center; border:2px solid var(--accent); box-shadow:0 0 55px rgba(34,211,238,0.3); }
-    .btn-row { display:flex; gap:12px; flex-wrap:wrap; align-items:center; }
-    .ip-cta { display:inline-flex; align-items:center; gap:12px; background:var(--accent); color:#041019; border:0; border-radius:12px; padding:11px 18px; font-weight:900; cursor:pointer; }
-    .ip-cta small { display:block; font-size:0.72rem; text-align:left; }
-    .btn-dc { display:inline-flex; align-items:center; gap:8px; background:var(--discord); color:#fff; text-decoration:none; padding:14px 20px; border-radius:12px; font-weight:800; }
+    .hero { margin:24px 0; border-radius:20px; padding:38px 32px; display:grid; grid-template-columns:1.3fr 0.7fr; gap:24px; align-items:center; background:linear-gradient(125deg,rgba(26,18,54,0.95),rgba(16,16,34,0.96)); border:1px solid var(--border); }
+    .hero h1 { font-size:clamp(2.1rem,4.5vw,3.3rem); font-weight:900; margin:8px 0; }
+    .hero p { color:#cbd5e1; max-width:540px; margin-bottom:18px; }
+    .hero-img { width:190px; height:190px; border-radius:24px; object-fit:cover; justify-self:center; box-shadow:0 0 50px rgba(139,92,246,0.4); }
 
-    .grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(310px,1fr)); gap:16px; margin-bottom:18px; }
-    .grid-3 { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; margin-bottom:18px; }
-    .card { background:var(--surface); border:1px solid rgba(148,163,184,0.16); border-radius:18px; padding:22px; margin-bottom:16px; }
-    .card-head { font-weight:800; font-size:1rem; margin-bottom:12px; display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
-    .badge { font-size:0.74rem; padding:3px 9px; border-radius:999px; background:rgba(34,211,238,0.15); color:var(--accent); border:1px solid var(--border); }
-    .feed-row { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; background:var(--surface-2); border-radius:12px; padding:11px 14px; margin-bottom:8px; }
+    .crumb { color:#94a3b8; font-size:0.82rem; margin:18px 0 8px; }
+    .page-title { font-size:1.75rem; font-weight:900; margin-bottom:14px; }
+    .cat-strip { background:var(--surface); border:1px solid rgba(255,255,255,0.08); border-radius:12px; padding:10px 12px; display:flex; gap:8px; flex-wrap:wrap; margin-bottom:20px; }
+    .pill { background:#1b1b32; color:#cbd5e1; border:0; border-radius:8px; padding:8px 14px; font-size:0.82rem; font-weight:700; cursor:pointer; }
+    .pill.active { background:var(--accent); color:#fff; }
+
+    .sec-label { font-size:0.82rem; font-weight:800; letter-spacing:0.08em; text-transform:uppercase; color:#e2e8f0; margin:18px 0 12px; }
+    .cat-cards { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-bottom:24px; }
+    .cat-card { border-radius:14px; overflow:hidden; background:var(--surface); border:1px solid rgba(255,255,255,0.08); cursor:pointer; transition:transform .15s; }
+    .cat-card:hover { transform:translateY(-3px); border-color:var(--accent); }
+    .cat-art { height:165px; display:grid; place-items:center; font-size:3rem; }
+    .cat-foot { background:linear-gradient(90deg,#7c3aed,#8b5cf6); color:#fff; font-weight:900; font-size:0.82rem; letter-spacing:0.06em; padding:11px 14px; display:flex; justify-content:space-between; }
+
+    .prod-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-bottom:24px; }
+    .prod-card { background:var(--surface); border:1px solid rgba(255,255,255,0.08); border-radius:14px; overflow:hidden; display:flex; flex-direction:column; }
+    .prod-art { height:180px; display:grid; place-items:center; position:relative; }
+    .badge-tag { width:84px; height:106px; border-radius:14px; display:grid; place-items:center; font-weight:950; font-size:1rem; letter-spacing:0.04em; border:3px solid rgba(255,255,255,0.35); box-shadow:0 14px 30px rgba(0,0,0,0.45); }
+    .t-bronze { background:linear-gradient(160deg,#c26d1f,#6b3410); color:#fff; }
+    .t-gold { background:linear-gradient(160deg,#facc15,#a16207); color:#1a1204; }
+    .t-cyan { background:linear-gradient(160deg,#38bdf8,#0369a1); color:#fff; }
+    .t-dark { background:linear-gradient(160deg,#334155,#0f172a); color:#e2e8f0; }
+    .t-red { background:linear-gradient(160deg,#ef4444,#7f1d1d); color:#fff; }
+    .t-key { background:linear-gradient(160deg,#f43f5e,#9333ea); color:#fff; }
+    .t-kit { background:linear-gradient(160deg,#c084fc,#581c87); color:#fff; }
+    .prod-body { padding:16px; display:flex; flex-direction:column; gap:10px; flex:1; }
+    .prod-top { display:flex; justify-content:space-between; align-items:baseline; gap:8px; }
+    .prod-name { font-weight:900; font-size:0.95rem; }
+    .prod-price { color:#a78bfa; font-weight:800; font-size:0.9rem; white-space:nowrap; }
+    .prod-desc { color:#94a3b8; font-size:0.84rem; flex:1; }
+    .buy-btn { width:100%; padding:11px; border:0; border-radius:9px; background:linear-gradient(90deg,#7c3aed,#8b5cf6); color:#fff; font-weight:800; font-size:0.82rem; letter-spacing:0.05em; cursor:pointer; }
+
+    .grid-2 { display:grid; grid-template-columns:repeat(2,1fr); gap:18px; margin-bottom:20px; }
+    .panel { background:var(--surface); border:1px solid rgba(255,255,255,0.08); border-radius:14px; padding:20px; margin-bottom:18px; }
+    .row { display:flex; justify-content:space-between; align-items:center; gap:12px; background:var(--surface-2); padding:11px 14px; border-radius:10px; margin-bottom:8px; }
     .player { display:flex; align-items:center; gap:10px; font-weight:700; }
-    .player img, .skin-head { width:36px; height:36px; border-radius:8px; object-fit:cover; image-rendering:pixelated; border:1px solid rgba(255,255,255,0.14); }
-    .cat-bar { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px; }
-    .cat-btn { background:var(--surface-2); color:#cbd5e1; border:1px solid var(--border); padding:8px 14px; border-radius:10px; font-weight:700; cursor:pointer; }
-    .cat-btn.active { background:var(--accent); color:#041019; }
+    .player img { width:34px; height:34px; border-radius:8px; image-rendering:pixelated; }
+    .field { display:grid; gap:6px; margin-bottom:12px; }
+    .field label { font-size:0.84rem; color:#cbd5e1; font-weight:700; }
+    .field input, .field textarea { width:100%; padding:11px 13px; border-radius:9px; border:1px solid rgba(255,255,255,0.12); background:#0c0c19; color:#fff; font-family:inherit; }
 
-    .field { display:grid; gap:6px; margin-bottom:13px; }
-    .field label { font-size:0.86rem; color:#e2e8f0; font-weight:700; }
-    .field input, .field textarea, .field select { width:100%; padding:11px 13px; border-radius:10px; border:1px solid var(--border); background:#061020; color:#fff; font-family:inherit; }
-
-    .modal-bg { position:fixed; inset:0; z-index:200; background:rgba(2,6,16,0.82); backdrop-filter:blur(6px); display:none; place-items:center; padding:18px; }
-    .modal-bg.open { display:grid; }
-    .modal { width:100%; max-width:440px; background:#081528; border:1px solid var(--border); border-radius:18px; padding:24px; }
-    .toast { position:fixed; bottom:20px; right:20px; z-index:300; background:#0b2436; border:1px solid var(--accent); color:#e0f2fe; padding:12px 16px; border-radius:12px; font-weight:700; display:none; }
-    .toast.show { display:block; }
     .view { display:none; } .view.active { display:block; }
-    footer { border-top:1px solid rgba(148,163,184,0.16); padding:28px 0; margin-top:32px; color:var(--muted); display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; }
-    @media (max-width:900px) { .hero { grid-template-columns:1fr; } }
+    .toast { position:fixed; bottom:20px; right:20px; z-index:300; background:#1e1640; border:1px solid var(--accent); color:#fff; padding:12px 16px; border-radius:10px; font-weight:700; display:none; }
+    .toast.show { display:block; }
+    footer { border-top:1px solid rgba(255,255,255,0.08); padding:28px 0; margin-top:36px; color:#94a3b8; display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+    @media (max-width:900px) { .hero, .grid-2, .cat-cards, .prod-grid { grid-template-columns:1fr; } }
   </style>
 </head>
 <body>
   <div class="ticker" id="ticker"></div>
   <header class="topbar">
     <div class="container nav-inner">
-      <a class="brand" onclick="showView('home')"><img class="js-logo" src="logo.png" alt="Logo" /><span>Novaris Craft</span></a>
+      <a class="brand" onclick="showView('home')"><img class="js-logo" src="logo.png" alt="Novaris" /><span>Novaris Craft</span></a>
       <nav class="nav-links">
         <button class="nav-btn active" data-nav="home" onclick="showView('home')">Ana Sayfa</button>
         <button class="nav-btn" data-nav="store" onclick="showView('store')">Mağaza</button>
         <button class="nav-btn" data-nav="credits" onclick="showView('credits')">Kredi Yükle</button>
         <button class="nav-btn" data-nav="apps" onclick="showView('apps')">Yetkili Başvuru</button>
-        <button class="nav-btn" data-nav="downloads" onclick="showView('downloads')">İndirmeler</button>
+        <button class="nav-btn" data-nav="chest" onclick="showView('chest')">Sandık</button>
         <button class="nav-btn" data-nav="tickets" onclick="showView('tickets')">Destek</button>
-        <button class="nav-btn" data-nav="rules" onclick="showView('rules')">Kurallar</button>
       </nav>
       <div class="nav-right">
-        <button class="chip" type="button" onclick="copyIp()"><span class="dot"></span><span id="nav-ip">novariscraft.mangoohost.live</span></button>
+        <a class="btn-dc" id="dc-link" href="https://discord.gg/XCDTTQDfeR" target="_blank" rel="noreferrer">Discord</a>
+        <button class="btn-ip" id="ip-btn" onclick="copyIp()">novariscraft.mangoohost.live</button>
         <div id="auth-area" style="display:flex;gap:8px;align-items:center;"></div>
       </div>
     </div>
@@ -94,207 +110,144 @@
     <section class="view active" id="view-home">
       <div class="hero">
         <div>
-          <div class="badge" id="online-text">Durum kontrol ediliyor...</div>
+          <div id="online-pill" style="color:#a78bfa;font-weight:800;font-size:0.85rem;">Durum kontrol ediliyor...</div>
           <h1>Novaris Craft</h1>
-          <p>Hesabını aç, kredi yükle, VIP/sandık/anahtar diz ve kredi sıralamasında yerini al.</p>
-          <div class="btn-row">
-            <button class="ip-cta" type="button" onclick="copyIp()"><span>▶</span><div><small>Sunucu adresi</small><span id="hero-ip">novariscraft.mangoohost.live</span></div><span>📋</span></button>
-            <a class="btn-dc" id="dc-link" href="https://discord.gg/XCDTTQDfeR" target="_blank" rel="noreferrer">Discord'a Katıl</a>
-            <button class="chip" type="button" onclick="openGiftModal()">🎁 Hediye Kodu</button>
+          <p>Hesabını aç, kredi yükle, VIP/Anahtar/Kit paketlerini al ve kredi sıralamasında yerini al.</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button class="btn-ip" onclick="showView('store')">Mağazaya Git →</button>
+            <button class="btn-auth" onclick="redeemGift()">🎁 Hediye Kodu</button>
           </div>
-          <div style="margin-top:16px;color:var(--muted);font-size:0.9rem;">
-            <strong id="reg-count" style="color:#fff;">0</strong> Kayıtlı Oyuncu • <span id="srv-ver">1.21.4 - 1.21.11</span>
-          </div>
+          <div style="margin-top:14px;color:#94a3b8;font-size:0.88rem;"><strong id="reg-count" style="color:#fff;">0</strong> Kayıtlı Oyuncu • <span id="srv-ver">1.21.4 - 1.21.11</span></div>
         </div>
-        <img class="hero-logo js-logo" src="logo.png" alt="Novaris Craft" />
+        <img class="hero-img js-logo" src="logo.png" alt="Novaris Craft" />
       </div>
 
       <div class="grid-2">
-        <div class="card"><div class="card-head"><span>Son Kredi Yükleyenler</span><span class="badge">CANLI</span></div><div id="home-credits"></div></div>
-        <div class="card"><div class="card-head"><span>Son Mağaza Alışverişleri</span><span class="badge">MAĞAZA</span></div><div id="home-orders"></div></div>
+        <div class="panel"><h3 style="margin-bottom:12px;">Son Kredi Yükleyenler</h3><div id="home-credits"></div></div>
+        <div class="panel"><h3 style="margin-bottom:12px;">Son Mağaza Alışverişleri</h3><div id="home-orders"></div></div>
       </div>
 
-      <div class="card">
-        <div class="card-head"><span>Kredi Sıralaması</span><span class="badge">TOP 5</span></div>
+      <div class="panel">
+        <h3 style="margin-bottom:12px;">Kredi Sıralaması</h3>
         <div id="credit-leaderboard"></div>
       </div>
     </section>
 
     <section class="view" id="view-store">
-      <div class="card">
-        <div class="card-head"><span>Mağaza</span><span class="badge" id="my-credits">0 kredi</span></div>
-        <div class="cat-bar" id="cat-bar">
-          <button class="cat-btn active" onclick="setCat('Tümü',this)">Tümü</button>
-          <button class="cat-btn" onclick="setCat('VIP',this)">VIP</button>
-          <button class="cat-btn" onclick="setCat('Anahtarlar',this)">Anahtarlar</button>
-          <button class="cat-btn" onclick="setCat('Kitler',this)">Kitler</button>
+      <div class="crumb">Anasayfa / Mağaza / <span id="crumb-cat">Tümü</span></div>
+      <div class="page-title" id="store-title">Mağaza</div>
+      <div class="cat-strip">
+        <button class="pill active" onclick="filterCat('Tümü',this)">Tümü</button>
+        <button class="pill" onclick="filterCat('VIP',this)">VIP</button>
+        <button class="pill" onclick="filterCat('Anahtarlar',this)">Anahtarlar</button>
+        <button class="pill" onclick="filterCat('Kitler',this)">Kitler</button>
+      </div>
+      <div id="cat-overview">
+        <div class="sec-label">Kategoriler</div>
+        <div class="cat-cards">
+          <div class="cat-card" onclick="jumpCat('VIP')"><div class="cat-art" style="background:linear-gradient(135deg,#1d2e26,#0e1726);">🪪</div><div class="cat-foot"><span>VIP</span><span>→</span></div></div>
+          <div class="cat-card" onclick="jumpCat('Anahtarlar')"><div class="cat-art" style="background:linear-gradient(135deg,#3b1636,#161129);">🗝️</div><div class="cat-foot"><span>ANAHTARLAR</span><span>→</span></div></div>
+          <div class="cat-card" onclick="jumpCat('Kitler')"><div class="cat-art" style="background:linear-gradient(135deg,#3d1654,#140c24);">📦</div><div class="cat-foot"><span>KİTLER</span><span>→</span></div></div>
         </div>
-        <div class="grid-3" id="store-grid"></div>
       </div>
-      <div class="grid-2">
-        <div class="card"><div class="card-head"><span>Sepetim</span><button class="btn-acc" onclick="checkoutCart()">Sepeti Onayla</button></div><div id="cart-box"></div></div>
-        <div class="card"><div class="card-head"><span>Sandığım</span></div><div id="chest-box"></div></div>
-      </div>
+      <div class="sec-label">Ürünler</div>
+      <div class="prod-grid" id="prod-grid"></div>
     </section>
 
     <section class="view" id="view-credits">
-      <div class="card">
-        <div class="card-head"><span>Kredi Yükle</span></div>
-        <div class="field"><label>Tutar (₺ = Kredi)</label><input id="credit-amount" type="number" min="10" max="10000" value="100" /></div>
-        <button class="btn-acc" onclick="addCredits()">Krediyi Yükle</button>
+      <div class="panel" style="max-width:520px;">
+        <h3 style="margin-bottom:12px;">Kredi Yükle</h3>
+        <div class="field"><label>Tutar (₺ = Kredi)</label><input id="cr-amt" type="number" min="10" value="100" /></div>
+        <button class="buy-btn" onclick="addCredits()">Krediyi Yükle</button>
       </div>
     </section>
 
     <section class="view" id="view-apps">
-      <div class="card">
-        <div class="card-head"><span>Başvuru Formları</span></div>
-        <div class="grid-2">
-          <div class="card" style="margin:0;">
-            <h3>Deneme Rehber Başvuru Formu</h3>
-            <p style="color:var(--muted);font-size:0.88rem;margin:6px 0 12px;">Sohbet düzeni, oyuncu yardımı ve aktiflik değerlendirmesi.</p>
-            <button class="btn-acc" onclick="openAppForm('rehber')">Formu Aç →</button>
-          </div>
-          <div class="card" style="margin:0;">
-            <h3>D.AAC Başvuru Formu</h3>
-            <p style="color:var(--muted);font-size:0.88rem;margin:6px 0 12px;">Hile tespiti, kayıt alma ve ekran paylaşımı tecrübesi.</p>
-            <button class="btn-acc" onclick="openAppForm('aac')">Formu Aç →</button>
-          </div>
-        </div>
+      <div class="grid-2">
+        <div class="panel"><h3>Deneme Rehber Başvuru Formu</h3><p style="color:#94a3b8;margin:8px 0 12px;">Sohbet düzeni ve oyuncu yardımı.</p><button class="buy-btn" onclick="openApp('Deneme Rehber Başvuru Formu')">Formu Aç →</button></div>
+        <div class="panel"><h3>D.AAC Başvuru Formu</h3><p style="color:#94a3b8;margin:8px 0 12px;">Hile tespiti ve kayıt inceleme.</p><button class="buy-btn" onclick="openApp('D.AAC Başvuru Formu')">Formu Aç →</button></div>
       </div>
-      <div class="card" id="app-form-card" style="display:none;"></div>
+      <div class="panel" id="app-box" style="display:none;"></div>
     </section>
 
-    <section class="view" id="view-downloads"><div class="card"><div class="card-head"><span>İndirmeler</span></div><div id="dl-box"></div></div></section>
-    <section class="view" id="view-tickets"><div class="card"><div class="card-head"><span>Destek Taleplerim</span><button class="btn-acc" onclick="openTicket()">+ Yeni Talep</button></div><div id="tk-box"></div></div></section>
-    <section class="view" id="view-rules"><div class="card"><div class="card-head"><span>Sunucu Kuralları</span></div><p style="color:var(--muted);">Hile, makro, bug kullanımı, reklam ve hesap satışı yasaktır.</p></div></section>
+    <section class="view" id="view-chest"><div class="panel"><h3 style="margin-bottom:12px;">Sandığım</h3><div id="chest-list"></div></div></section>
+    <section class="view" id="view-tickets"><div class="panel"><h3 style="margin-bottom:12px;">Destek Talepleri</h3><div class="field"><input id="tk-in" placeholder="Konu yaz..." /></div><button class="buy-btn" style="max-width:220px;margin-bottom:14px;" onclick="addTicket()">Talep Aç</button><div id="tk-list"></div></div></section>
   </main>
 
   <footer class="container">
     <span>Novaris Craft © 2026</span>
     <span id="srv-footer">1.21.4 - 1.21.11</span>
   </footer>
-
-  <div class="modal-bg" id="modal-bg" onclick="if(event.target===this)closeModal()">
-    <div class="modal"><h3 id="m-title" style="margin-bottom:12px;"></h3><div id="m-body"></div><div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px;"><button class="chip" onclick="closeModal()">Kapat</button><button class="btn-acc" id="m-ok">Onayla</button></div></div>
-  </div>
   <div class="toast" id="toast"></div>
 
   <script src="novaris-data.js"></script>
   <script>
     const esc = NovarisDB.esc, avatar = NovarisDB.avatar;
-    let db = NovarisDB.load(), cart = [], activeCat = "Tümü";
-    function toast(msg) { const el = document.getElementById("toast"); el.textContent = msg; el.classList.add("show"); clearTimeout(window._t); window._t = setTimeout(() => el.classList.remove("show"), 2500); }
+    let db = NovarisDB.load(), activeCat = "Tümü";
+    function toast(m) { const el = document.getElementById("toast"); el.textContent = m; el.classList.add("show"); clearTimeout(window._t); window._t = setTimeout(() => el.classList.remove("show"), 2400); }
     function copyIp() { navigator.clipboard.writeText(db.theme.serverIp).then(() => toast("IP kopyalandı!")); }
-    function closeModal() { document.getElementById("modal-bg").classList.remove("open"); }
-    function showView(v) { db = NovarisDB.load(); document.querySelectorAll(".view").forEach(s => s.classList.remove("active")); document.getElementById("view-" + v).classList.add("active"); document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.nav === v)); render(); }
     function getUser() { return db.session ? db.users.find(u => u.nick === db.session.nick) || null : null; }
-    function requireAuth() { toast("Önce giriş yap veya kayıt ol."); setTimeout(() => location.href = "login.html", 450); return false; }
-    function logout() { db.session = null; NovarisDB.save(db); render(); toast("Çıkış yapıldı."); }
-
-    function setCat(cat, btn) { activeCat = cat; document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active")); btn.classList.add("active"); renderStore(); }
-    function addCredits() { const u = getUser(); if (!u) return requireAuth(); const amt = Math.max(10, Number(document.getElementById("credit-amount").value || 0)); u.credits += amt; db.recentCredits.unshift({ player: u.nick, amount: amt + " kredi" }); NovarisDB.log(db, u.nick, amt + " kredi yükledi."); NovarisDB.save(db); render(); toast("+" + amt + " kredi yüklendi."); }
-    function addCart(id) { const p = db.products.find(x => x.id === id); if (!p) return; cart.push(p); renderStore(); toast(p.name + " sepete eklendi."); }
-    function checkoutCart() { const u = getUser(); if (!u) return requireAuth(); if (!cart.length) return toast("Sepet boş."); const total = cart.reduce((s, x) => s + x.price, 0); if (u.credits < total) return toast("Yetersiz kredi."); u.credits -= total; cart.forEach(x => { u.chest.push(x.name); db.recentOrders.unshift({ player: u.nick, item: x.name }); NovarisDB.log(db, u.nick, x.name + " satın aldı."); }); cart = []; NovarisDB.save(db); render(); toast("Eşyalar sandığında."); }
-    function useChest(i) { const u = getUser(); if (!u) return; const item = u.chest.splice(i, 1)[0]; NovarisDB.log(db, u.nick, item + " kullandı."); NovarisDB.save(db); render(); toast(item + " kullanıldı."); }
-
-    function openAppForm(type) {
-      const u = getUser(); if (!u) return requireAuth();
-      const isRehber = type === "rehber";
-      const formName = isRehber ? "Deneme Rehber Başvuru Formu" : "D.AAC Başvuru Formu";
-      const q2 = isRehber ? "Sohbette spam ve küfür durumlarında nasıl müdahale edersin?" : "Hile şüphesinde hangi kayıt ve kontrol adımlarını izlersin?";
-      const card = document.getElementById("app-form-card");
-      card.style.display = "block";
-      card.innerHTML = `
-        <div class="card-head"><span>${formName}</span><button class="chip" onclick="document.getElementById('app-form-card').style.display='none'">Kapat</button></div>
-        <div class="field"><label>Discord Kullanıcı Adı</label><input id="af-dc" placeholder="ornek_dc" /></div>
-        <div class="field"><label>Günlük Aktiflik Süresi</label><input id="af-act" placeholder="Örn: 3-4 saat" /></div>
-        <div class="field"><label>${q2}</label><textarea id="af-ans" rows="4"></textarea></div>
-        <button class="btn-acc" onclick="submitApp('${esc(formName)}')">Başvuruyu Gönder</button>
-      `;
-      card.scrollIntoView({ behavior: "smooth" });
-    }
-    function submitApp(formName) {
-      const u = getUser(); if (!u) return requireAuth();
-      const dc = document.getElementById("af-dc").value.trim() || "-";
-      const act = document.getElementById("af-act").value.trim() || "-";
-      const ans = document.getElementById("af-ans").value.trim() || "-";
-      db.applications.unshift({ form: formName, player: u.nick, dc, act, ans, status: "Beklemede" });
-      NovarisDB.log(db, u.nick, formName + " gönderdi.");
-      NovarisDB.save(db);
-      document.getElementById("app-form-card").style.display = "none";
-      toast("Başvurun kaydedildi.");
-    }
-
-    function openGiftModal() {
-      const u = getUser(); if (!u) return requireAuth();
-      document.getElementById("m-title").textContent = "Hediye Kodu";
-      document.getElementById("m-body").innerHTML = `<div class="field"><label>Kod</label><input id="g-in" placeholder="NOVARIS100" /></div>`;
-      document.getElementById("m-ok").onclick = () => {
-        const code = (document.getElementById("g-in").value || "").trim().toUpperCase();
-        if (!db.giftCodes[code]) return toast("Kod geçersiz.");
-        db.redeemedByUser[u.nick] = db.redeemedByUser[u.nick] || [];
-        if (db.redeemedByUser[u.nick].includes(code)) return toast("Kod zaten kullanıldı.");
-        db.redeemedByUser[u.nick].push(code); u.credits += db.giftCodes[code];
-        NovarisDB.log(db, u.nick, code + " kodunu kullandı."); NovarisDB.save(db); closeModal(); render(); toast("+" + db.giftCodes[code] + " kredi!");
-      };
-      document.getElementById("modal-bg").classList.add("open");
-    }
-    function openTicket() {
-      const u = getUser(); if (!u) return requireAuth();
-      document.getElementById("m-title").textContent = "Yeni Destek Talebi";
-      document.getElementById("m-body").innerHTML = `<div class="field"><label>Konu</label><input id="tk-sub" /></div>`;
-      document.getElementById("m-ok").onclick = () => {
-        db.tickets.unshift({ player: u.nick, subject: document.getElementById("tk-sub").value || "Destek", status: "Açık", reply: "-" });
-        NovarisDB.log(db, u.nick, "Destek talebi açtı."); NovarisDB.save(db); closeModal(); render(); toast("Talep açıldı.");
-      };
-      document.getElementById("modal-bg").classList.add("open");
-    }
+    function requireAuth() { toast("Önce giriş yap."); setTimeout(() => location.href = "login.html", 450); return false; }
+    function logout() { db.session = null; NovarisDB.save(db); render(); }
+    function showView(v) { db = NovarisDB.load(); document.querySelectorAll(".view").forEach(s => s.classList.remove("active")); document.getElementById("view-" + v).classList.add("active"); document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.nav === v)); render(); }
+    function filterCat(c, btn) { activeCat = c; document.querySelectorAll(".pill").forEach(p => p.classList.remove("active")); if (btn) btn.classList.add("active"); document.getElementById("crumb-cat").textContent = c; document.getElementById("cat-overview").style.display = c === "Tümü" ? "block" : "none"; renderStore(); }
+    function jumpCat(c) { const pills = [...document.querySelectorAll(".pill")]; const target = pills.find(p => p.textContent === c); filterCat(c, target); }
+    function buyItem(id) { const u = getUser(); if (!u) return requireAuth(); const p = db.products.find(x => x.id === id); if (!p) return; if (u.credits < p.price) return toast("Yetersiz kredi."); u.credits -= p.price; u.chest.push(p.name); db.recentOrders.unshift({ player: u.nick, item: p.name }); NovarisDB.log(db, u.nick, p.name + " aldı."); NovarisDB.save(db); render(); toast(p.name + " sandığına gönderildi."); }
+    function addCredits() { const u = getUser(); if (!u) return requireAuth(); const amt = Math.max(10, Number(document.getElementById("cr-amt").value || 0)); u.credits += amt; db.recentCredits.unshift({ player: u.nick, amount: amt + " kredi" }); NovarisDB.log(db, u.nick, amt + " kredi yükledi."); NovarisDB.save(db); render(); toast("+" + amt + " kredi yüklendi."); }
+    function redeemGift() { const u = getUser(); if (!u) return requireAuth(); const code = (prompt("Hediye kodu:") || "").trim().toUpperCase(); if (!code || !db.giftCodes[code]) return toast("Geçersiz kod."); db.redeemedByUser[u.nick] = db.redeemedByUser[u.nick] || []; if (db.redeemedByUser[u.nick].includes(code)) return toast("Zaten kullanıldı."); db.redeemedByUser[u.nick].push(code); u.credits += db.giftCodes[code]; NovarisDB.save(db); render(); toast("+" + db.giftCodes[code] + " kredi!"); }
+    function openApp(form) { const u = getUser(); if (!u) return requireAuth(); const box = document.getElementById("app-box"); box.style.display = "block"; box.innerHTML = `<h3 style="margin-bottom:10px;">${esc(form)}</h3><div class="field"><label>Discord</label><input id="a-dc" /></div><div class="field"><label>Yanıt</label><textarea id="a-ans" rows="3"></textarea></div><button class="buy-btn" onclick="saveApp('${esc(form)}')">Gönder</button>`; }
+    function saveApp(form) { const u = getUser(); if (!u) return; db.applications.unshift({ form, player: u.nick, dc: document.getElementById("a-dc").value || "-", ans: document.getElementById("a-ans").value || "-", status: "Beklemede" }); NovarisDB.save(db); document.getElementById("app-box").style.display = "none"; toast("Başvuru gönderildi."); }
+    function addTicket() { const u = getUser(); if (!u) return requireAuth(); const sub = document.getElementById("tk-in").value.trim(); if (!sub) return; db.tickets.unshift({ player: u.nick, subject: sub, status: "Açık", reply: "-" }); NovarisDB.save(db); render(); }
+    function useChest(i) { const u = getUser(); if (!u) return; const item = u.chest.splice(i, 1)[0]; NovarisDB.save(db); render(); toast(item + " kullanıldı."); }
 
     function applyTheme() {
       document.documentElement.style.setProperty("--font", db.theme.fontFamily);
       document.documentElement.style.setProperty("--accent", db.theme.accent);
       document.documentElement.style.setProperty("--secondary", db.theme.secondary);
-      document.querySelectorAll(".js-logo").forEach(img => img.src = db.theme.logoUrl || "logo.png");
-      if (db.theme.bgUrl) {
-        const op = Number(db.theme.overlayOpacity ?? 0.86);
-        document.body.style.backgroundImage = `linear-gradient(rgba(4,10,20,${op}),rgba(4,10,20,${Math.min(0.98, op + 0.08)})),url("${db.theme.bgUrl}")`;
-      }
-      document.getElementById("nav-ip").textContent = db.theme.serverIp;
-      document.getElementById("hero-ip").textContent = db.theme.serverIp;
+      document.querySelectorAll(".js-logo").forEach(i => i.src = db.theme.logoUrl || "logo.png");
+      if (db.theme.bgUrl) document.body.style.backgroundImage = `linear-gradient(rgba(9,9,18,${db.theme.overlayOpacity ?? 0.88}),rgba(9,9,18,0.96)),url("${db.theme.bgUrl}")`;
+      document.getElementById("ticker").textContent = db.theme.announcement;
+      document.getElementById("ip-btn").textContent = db.theme.serverIp;
+      document.getElementById("dc-link").href = db.theme.discordUrl;
       document.getElementById("srv-ver").textContent = db.theme.version;
       document.getElementById("srv-footer").textContent = db.theme.version;
-      document.getElementById("dc-link").href = db.theme.discordUrl;
-      document.getElementById("ticker").textContent = db.theme.announcement;
     }
 
     function renderStore() {
-      const u = getUser();
-      document.getElementById("my-credits").textContent = (u ? u.credits : 0) + " kredi";
       const list = activeCat === "Tümü" ? db.products : db.products.filter(p => p.cat === activeCat);
-      document.getElementById("store-grid").innerHTML = list.map(p => `<div class="card"><div class="card-head"><span>${esc(p.name)}</span><span class="badge">${esc(p.tag)}</span></div><p style="color:var(--muted);margin-bottom:10px;">${esc(p.desc)}</p><strong style="display:block;margin-bottom:10px;">${Number(p.price)} kredi</strong><button class="btn-acc" onclick="addCart('${esc(p.id)}')">Sepete Ekle</button></div>`).join("");
-      document.getElementById("cart-box").innerHTML = cart.length ? cart.map(c => `<div class="feed-row"><span>${esc(c.name)}</span><strong>${c.price} kredi</strong></div>`).join("") : `<p style="color:var(--muted);">Sepet boş.</p>`;
-      document.getElementById("chest-box").innerHTML = u && u.chest.length ? u.chest.map((item, i) => `<div class="feed-row"><span>${esc(item)}</span><button class="btn-acc" onclick="useChest(${i})">Kullan</button></div>`).join("") : `<p style="color:var(--muted);">Sandık boş.</p>`;
+      document.getElementById("prod-grid").innerHTML = list.map(p => `
+        <div class="prod-card">
+          <div class="prod-art" style="background:linear-gradient(180deg,#1d1b38,#121222);">
+            <div class="badge-tag t-${esc(p.tier || "cyan")}">${esc(p.name)}</div>
+          </div>
+          <div class="prod-body">
+            <div class="prod-top"><span class="prod-name">${esc(p.name)}</span><span class="prod-price">${Number(p.price).toFixed(2).replace(".", ",")} Kredi</span></div>
+            <div class="prod-desc">${esc(p.desc)}</div>
+            <button class="buy-btn" onclick="buyItem('${esc(p.id)}')">🛒 SATIN AL</button>
+          </div>
+        </div>
+      `).join("");
     }
 
     function render() {
       applyTheme();
       const u = getUser();
       document.getElementById("auth-area").innerHTML = u
-        ? `<span class="chip"><img class="skin-head" style="width:22px;height:22px;" src="${avatar(u.nick)}" />${esc(u.nick)} • ${u.credits} kredi</span><button class="chip" onclick="logout()">Çıkış</button>`
-        : `<a class="btn-acc" href="login.html">Giriş Yap</a>`;
+        ? `<span class="btn-auth">${esc(u.nick)} • ${u.credits} Kredi</span><button class="btn-auth" onclick="logout()">Çıkış</button>`
+        : `<a class="btn-auth" href="login.html">Giriş Yap</a>`;
       document.getElementById("reg-count").textContent = db.users.length;
-      document.getElementById("home-credits").innerHTML = db.recentCredits.length ? db.recentCredits.slice(0, 5).map(r => `<div class="feed-row"><div class="player"><img src="${avatar(r.player)}" /><span>${esc(r.player)}</span></div><strong style="color:var(--accent);">${esc(r.amount)}</strong></div>`).join("") : `<p style="color:var(--muted);">Henüz kredi yükleyen yok.</p>`;
-      document.getElementById("home-orders").innerHTML = db.recentOrders.length ? db.recentOrders.slice(0, 5).map(r => `<div class="feed-row"><div class="player"><img src="${avatar(r.player)}" /><span>${esc(r.player)}</span></div><span class="badge">${esc(r.item)}</span></div>`).join("") : `<p style="color:var(--muted);">Henüz alışveriş yok.</p>`;
-      const topCredits = [...db.users].sort((a, b) => (b.credits || 0) - (a.credits || 0)).slice(0, 5);
-      document.getElementById("credit-leaderboard").innerHTML = topCredits.length ? topCredits.map((p, i) => `<div class="feed-row"><div class="player"><span>#${i + 1}</span><img src="${avatar(p.nick)}" /><strong>${esc(p.nick)}</strong></div><span class="badge">${Number(p.credits || 0).toLocaleString("tr-TR")} kredi</span></div>`).join("") : `<p style="color:var(--muted);">Henüz kayıtlı oyuncu yok.</p>`;
+      document.getElementById("home-credits").innerHTML = db.recentCredits.length ? db.recentCredits.slice(0, 5).map(r => `<div class="row"><div class="player"><img src="${avatar(r.player)}" /><span>${esc(r.player)}</span></div><strong style="color:#a78bfa;">${esc(r.amount)}</strong></div>`).join("") : `<p style="color:#94a3b8;">Henüz kredi yükleyen yok.</p>`;
+      document.getElementById("home-orders").innerHTML = db.recentOrders.length ? db.recentOrders.slice(0, 5).map(r => `<div class="row"><div class="player"><img src="${avatar(r.player)}" /><span>${esc(r.player)}</span></div><span class="btn-auth">${esc(r.item)}</span></div>`).join("") : `<p style="color:#94a3b8;">Henüz alışveriş yok.</p>`;
+      const top = [...db.users].sort((a, b) => (b.credits || 0) - (a.credits || 0)).slice(0, 5);
+      document.getElementById("credit-leaderboard").innerHTML = top.length ? top.map((p, i) => `<div class="row"><div class="player"><span>#${i + 1}</span><img src="${avatar(p.nick)}" /><strong>${esc(p.nick)}</strong></div><strong style="color:#a78bfa;">${Number(p.credits || 0).toLocaleString("tr-TR")} Kredi</strong></div>`).join("") : `<p style="color:#94a3b8;">Henüz kayıtlı oyuncu yok.</p>`;
       renderStore();
-      document.getElementById("dl-box").innerHTML = db.downloads.length ? db.downloads.map(d => `<div class="feed-row"><strong>${esc(d.name)}</strong><a class="btn-acc" href="${esc(d.url)}" target="_blank">İndir</a></div>`).join("") : `<p style="color:var(--muted);">Henüz dosya yok.</p>`;
-      document.getElementById("tk-box").innerHTML = db.tickets.length ? db.tickets.map(t => `<div class="feed-row"><div><strong>${esc(t.player)}</strong> — ${esc(t.subject)}<div style="color:var(--muted);font-size:0.82rem;">Yanıt: ${esc(t.reply)}</div></div><span class="badge">${esc(t.status)}</span></div>`).join("") : `<p style="color:var(--muted);">Talep yok.</p>`;
+      document.getElementById("chest-list").innerHTML = u && u.chest.length ? u.chest.map((item, i) => `<div class="row"><span>${esc(item)}</span><button class="btn-ip" onclick="useChest(${i})">Kullan</button></div>`).join("") : `<p style="color:#94a3b8;">Sandık boş.</p>`;
+      document.getElementById("tk-list").innerHTML = db.tickets.length ? db.tickets.map(t => `<div class="row"><div><strong>${esc(t.player)}</strong> — ${esc(t.subject)}<div style="color:#94a3b8;font-size:0.82rem;">Yanıt: ${esc(t.reply)}</div></div><span>${esc(t.status)}</span></div>`).join("") : `<p style="color:#94a3b8;">Talep yok.</p>`;
     }
 
     render();
     fetch("https://api.mcsrvstat.us/3/" + encodeURIComponent(db.theme.serverIp)).then(r => r.json()).then(d => {
-      document.getElementById("online-text").textContent = d && d.online && d.players ? d.players.online + " oyuncu çevrimiçi" : "Sunucu kapalı / beklemede";
+      document.getElementById("online-pill").textContent = d && d.online && d.players ? d.players.online + " oyuncu çevrimiçi" : "Sunucu kapalı / beklemede";
     }).catch(() => {});
   </script>
 </body>
