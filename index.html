@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Novaris Craft — BoxMining</title>
+  <title>Novaris Craft — Resmi Portal</title>
   <style>
     :root {
-      --bg:#040a14; --surface:rgba(8,20,38,0.9); --surface-2:#0d213d;
+      --bg:#040a14; --surface:rgba(8,20,38,0.92); --surface-2:#0d213d;
       --accent:#22d3ee; --secondary:#14b8a6; --border:rgba(34,211,238,0.25);
       --text:#f8fafc; --muted:#94a3b8; --discord:#5865f2; --ok:#22c55e;
-      --font:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif; --overlay:0.86;
+      --font:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
     }
     * { box-sizing:border-box; margin:0; padding:0; }
     body {
@@ -45,22 +45,19 @@
 
     .grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(310px,1fr)); gap:16px; margin-bottom:18px; }
     .grid-3 { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; margin-bottom:18px; }
-    .credit-grid { display:grid; grid-template-columns:1.55fr 0.85fr; gap:20px; margin-bottom:24px; }
     .card { background:var(--surface); border:1px solid rgba(148,163,184,0.16); border-radius:18px; padding:22px; margin-bottom:16px; }
     .card-head { font-weight:800; font-size:1rem; margin-bottom:12px; display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
     .badge { font-size:0.74rem; padding:3px 9px; border-radius:999px; background:rgba(34,211,238,0.15); color:var(--accent); border:1px solid var(--border); }
-    .feed-row { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; background:var(--surface-2); border-radius:11px; padding:11px 14px; margin-bottom:8px; }
+    .feed-row { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; background:var(--surface-2); border-radius:12px; padding:11px 14px; margin-bottom:8px; }
     .player { display:flex; align-items:center; gap:10px; font-weight:700; }
-    .player img { width:28px; height:28px; border-radius:7px; object-fit:cover; }
+    .player img, .skin-head { width:36px; height:36px; border-radius:8px; object-fit:cover; image-rendering:pixelated; border:1px solid rgba(255,255,255,0.14); }
+    .cat-bar { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px; }
+    .cat-btn { background:var(--surface-2); color:#cbd5e1; border:1px solid var(--border); padding:8px 14px; border-radius:10px; font-weight:700; cursor:pointer; }
+    .cat-btn.active { background:var(--accent); color:#041019; }
 
-    .amount-input { width:100%; padding:15px 18px; border-radius:12px; border:1px solid var(--border); background:#061120; color:#fff; font-size:1.3rem; font-weight:800; }
-    .quick-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-top:12px; }
-    .quick-btn { padding:11px; border-radius:10px; border:1px solid var(--border); background:#07192b; color:var(--accent); font-weight:800; cursor:pointer; }
-    .quick-btn.active { background:rgba(20,184,166,0.28); color:#fff; }
-    .summary-row { display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px solid rgba(148,163,184,0.12); }
-    .field { display:grid; gap:6px; margin-bottom:12px; }
-    .field label { font-size:0.84rem; color:#cbd5e1; font-weight:700; }
-    .field input, .field textarea { width:100%; padding:10px 12px; border-radius:10px; border:1px solid var(--border); background:#061020; color:#fff; font-family:inherit; }
+    .field { display:grid; gap:6px; margin-bottom:13px; }
+    .field label { font-size:0.86rem; color:#e2e8f0; font-weight:700; }
+    .field input, .field textarea, .field select { width:100%; padding:11px 13px; border-radius:10px; border:1px solid var(--border); background:#061020; color:#fff; font-family:inherit; }
 
     .modal-bg { position:fixed; inset:0; z-index:200; background:rgba(2,6,16,0.82); backdrop-filter:blur(6px); display:none; place-items:center; padding:18px; }
     .modal-bg.open { display:grid; }
@@ -69,7 +66,7 @@
     .toast.show { display:block; }
     .view { display:none; } .view.active { display:block; }
     footer { border-top:1px solid rgba(148,163,184,0.16); padding:28px 0; margin-top:32px; color:var(--muted); display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; }
-    @media (max-width:900px) { .hero, .credit-grid { grid-template-columns:1fr; } .quick-grid { grid-template-columns:repeat(2,1fr); } }
+    @media (max-width:900px) { .hero { grid-template-columns:1fr; } }
   </style>
 </head>
 <body>
@@ -99,7 +96,7 @@
         <div>
           <div class="badge" id="online-text">Durum kontrol ediliyor...</div>
           <h1>Novaris Craft</h1>
-          <p>Sadece <strong>BoxMining</strong> odaklı sunucu. Hesabını aç, kredi yükle, kasaları aç ve sıralamada zirveye çık.</p>
+          <p>Hesabını aç, kredi yükle, VIP/sandık/anahtar diz ve kredi sıralamasında yerini al.</p>
           <div class="btn-row">
             <button class="ip-cta" type="button" onclick="copyIp()"><span>▶</span><div><small>Sunucu adresi</small><span id="hero-ip">novariscraft.mangoohost.live</span></div><span>📋</span></button>
             <a class="btn-dc" id="dc-link" href="https://discord.gg/XCDTTQDfeR" target="_blank" rel="noreferrer">Discord'a Katıl</a>
@@ -114,17 +111,26 @@
 
       <div class="grid-2">
         <div class="card"><div class="card-head"><span>Son Kredi Yükleyenler</span><span class="badge">CANLI</span></div><div id="home-credits"></div></div>
-        <div class="card"><div class="card-head"><span>Son Mağaza Alışverişleri</span><span class="badge">BOXMINING</span></div><div id="home-orders"></div></div>
+        <div class="card"><div class="card-head"><span>Son Mağaza Alışverişleri</span><span class="badge">MAĞAZA</span></div><div id="home-orders"></div></div>
       </div>
 
       <div class="card">
-        <div class="card-head"><span>BoxMining Kazım Sıralaması</span><span class="badge">TOP 5</span></div>
-        <div id="leaderboard-box"></div>
+        <div class="card-head"><span>Kredi Sıralaması</span><span class="badge">TOP 5</span></div>
+        <div id="credit-leaderboard"></div>
       </div>
     </section>
 
     <section class="view" id="view-store">
-      <div class="card"><div class="card-head"><span>BoxMining Mağaza</span><span class="badge" id="my-credits">0 kredi</span></div><div class="grid-3" id="store-grid"></div></div>
+      <div class="card">
+        <div class="card-head"><span>Mağaza</span><span class="badge" id="my-credits">0 kredi</span></div>
+        <div class="cat-bar" id="cat-bar">
+          <button class="cat-btn active" onclick="setCat('Tümü',this)">Tümü</button>
+          <button class="cat-btn" onclick="setCat('VIP',this)">VIP</button>
+          <button class="cat-btn" onclick="setCat('Anahtarlar',this)">Anahtarlar</button>
+          <button class="cat-btn" onclick="setCat('Kitler',this)">Kitler</button>
+        </div>
+        <div class="grid-3" id="store-grid"></div>
+      </div>
       <div class="grid-2">
         <div class="card"><div class="card-head"><span>Sepetim</span><button class="btn-acc" onclick="checkoutCart()">Sepeti Onayla</button></div><div id="cart-box"></div></div>
         <div class="card"><div class="card-head"><span>Sandığım</span></div><div id="chest-box"></div></div>
@@ -132,45 +138,39 @@
     </section>
 
     <section class="view" id="view-credits">
-      <div class="credit-grid">
-        <div class="card">
-          <div class="card-head"><span>💳 Ödenecek tutar</span></div>
-          <input class="amount-input" id="credit-amount" type="number" min="10" max="10000" value="100" oninput="syncSummary()" />
-          <div class="quick-grid">
-            <button class="quick-btn" type="button" onclick="setAmount(50,this)">50 ₺</button>
-            <button class="quick-btn active" type="button" onclick="setAmount(100,this)">100 ₺</button>
-            <button class="quick-btn" type="button" onclick="setAmount(250,this)">250 ₺</button>
-            <button class="quick-btn" type="button" onclick="setAmount(500,this)">500 ₺</button>
-          </div>
-        </div>
-        <div class="card">
-          <div class="card-head"><span>🧾 Özet</span></div>
-          <div class="summary-row"><span>Ödenecek tutar</span><strong id="sum-tl">100,00 ₺</strong></div>
-          <div class="summary-row" style="border:0;"><span>Alacağın</span><strong id="sum-cr" style="color:var(--accent);">100 kredi</strong></div>
-          <button class="btn-acc" style="width:100%;margin-top:12px;" onclick="addCredits()">Krediyi Yükle</button>
-        </div>
+      <div class="card">
+        <div class="card-head"><span>Kredi Yükle</span></div>
+        <div class="field"><label>Tutar (₺ = Kredi)</label><input id="credit-amount" type="number" min="10" max="10000" value="100" /></div>
+        <button class="btn-acc" onclick="addCredits()">Krediyi Yükle</button>
       </div>
     </section>
 
     <section class="view" id="view-apps">
       <div class="card">
-        <div class="card-head"><span>BoxMining Yetkili Başvuruları</span></div>
-        <div class="feed-row"><strong>NovarisCraft BoxMining D.Rehber Başvuru Formu</strong><button class="btn-acc" onclick="openApp('NovarisCraft BoxMining D.Rehber Başvuru Formu')">Uygula →</button></div>
-        <div class="feed-row"><strong>NovarisCraft BoxMining D.AAC Başvuru Formu</strong><button class="btn-acc" onclick="openApp('NovarisCraft BoxMining D.AAC Başvuru Formu')">Uygula →</button></div>
+        <div class="card-head"><span>Başvuru Formları</span></div>
+        <div class="grid-2">
+          <div class="card" style="margin:0;">
+            <h3>Deneme Rehber Başvuru Formu</h3>
+            <p style="color:var(--muted);font-size:0.88rem;margin:6px 0 12px;">Sohbet düzeni, oyuncu yardımı ve aktiflik değerlendirmesi.</p>
+            <button class="btn-acc" onclick="openAppForm('rehber')">Formu Aç →</button>
+          </div>
+          <div class="card" style="margin:0;">
+            <h3>D.AAC Başvuru Formu</h3>
+            <p style="color:var(--muted);font-size:0.88rem;margin:6px 0 12px;">Hile tespiti, kayıt alma ve ekran paylaşımı tecrübesi.</p>
+            <button class="btn-acc" onclick="openAppForm('aac')">Formu Aç →</button>
+          </div>
+        </div>
       </div>
+      <div class="card" id="app-form-card" style="display:none;"></div>
     </section>
 
     <section class="view" id="view-downloads"><div class="card"><div class="card-head"><span>İndirmeler</span></div><div id="dl-box"></div></div></section>
-    <section class="view" id="view-tickets">
-      <div class="card"><div class="card-head"><span>Destek Taleplerim</span><button class="btn-acc" onclick="openTicket()">+ Yeni Talep</button></div><div id="tk-box"></div></div>
-    </section>
-    <section class="view" id="view-rules">
-      <div class="card"><div class="card-head"><span>BoxMining Kuralları</span></div><p style="color:var(--muted);">Hile, makro, bug kullanımı, reklam ve hesap satışı yasaktır. Yetkili kararlarına uyulmalıdır.</p></div>
-    </section>
+    <section class="view" id="view-tickets"><div class="card"><div class="card-head"><span>Destek Taleplerim</span><button class="btn-acc" onclick="openTicket()">+ Yeni Talep</button></div><div id="tk-box"></div></div></section>
+    <section class="view" id="view-rules"><div class="card"><div class="card-head"><span>Sunucu Kuralları</span></div><p style="color:var(--muted);">Hile, makro, bug kullanımı, reklam ve hesap satışı yasaktır.</p></div></section>
   </main>
 
   <footer class="container">
-    <span>Novaris Craft BoxMining © 2026</span>
+    <span>Novaris Craft © 2026</span>
     <span id="srv-footer">1.21.4 - 1.21.11</span>
   </footer>
 
@@ -181,8 +181,8 @@
 
   <script src="novaris-data.js"></script>
   <script>
-    const esc = NovarisDB.esc;
-    let db = NovarisDB.load(), cart = [];
+    const esc = NovarisDB.esc, avatar = NovarisDB.avatar;
+    let db = NovarisDB.load(), cart = [], activeCat = "Tümü";
     function toast(msg) { const el = document.getElementById("toast"); el.textContent = msg; el.classList.add("show"); clearTimeout(window._t); window._t = setTimeout(() => el.classList.remove("show"), 2500); }
     function copyIp() { navigator.clipboard.writeText(db.theme.serverIp).then(() => toast("IP kopyalandı!")); }
     function closeModal() { document.getElementById("modal-bg").classList.remove("open"); }
@@ -191,12 +191,39 @@
     function requireAuth() { toast("Önce giriş yap veya kayıt ol."); setTimeout(() => location.href = "login.html", 450); return false; }
     function logout() { db.session = null; NovarisDB.save(db); render(); toast("Çıkış yapıldı."); }
 
-    function setAmount(v, btn) { document.getElementById("credit-amount").value = v; document.querySelectorAll(".quick-btn").forEach(b => b.classList.remove("active")); btn.classList.add("active"); syncSummary(); }
-    function syncSummary() { const v = Math.max(10, Math.min(10000, Number(document.getElementById("credit-amount").value || 0))); document.getElementById("sum-tl").textContent = v.toFixed(2).replace(".", ",") + " ₺"; document.getElementById("sum-cr").textContent = v.toLocaleString("tr-TR") + " kredi"; }
-    function addCredits() { const u = getUser(); if (!u) return requireAuth(); const amt = Math.max(10, Number(document.getElementById("credit-amount").value || 0)); u.credits += amt; db.recentCredits.unshift({ player: u.nick, amount: amt + " kredi", time: "Şimdi" }); NovarisDB.log(db, u.nick, amt + " kredi yükledi."); NovarisDB.save(db); render(); toast("+" + amt + " kredi yüklendi."); }
-    function addCart(id) { const p = db.products.find(x => x.id === id); if (!p) return; cart.push(p); render(); toast(p.name + " sepete eklendi."); }
-    function checkoutCart() { const u = getUser(); if (!u) return requireAuth(); if (!cart.length) return toast("Sepet boş."); const total = cart.reduce((s, x) => s + x.price, 0); if (u.credits < total) return toast("Yetersiz kredi."); u.credits -= total; cart.forEach(x => { u.chest.push(x.name); db.recentOrders.unshift({ player: u.nick, item: x.name.toUpperCase(), time: "Şimdi" }); NovarisDB.log(db, u.nick, x.name + " satın aldı."); }); cart = []; NovarisDB.save(db); render(); toast("Teslimat sandığında."); }
-    function useChest(i) { const u = getUser(); if (!u) return; const item = u.chest.splice(i, 1)[0]; NovarisDB.log(db, u.nick, item + " eşyasını kullandı."); NovarisDB.save(db); render(); toast(item + " kullanıldı."); }
+    function setCat(cat, btn) { activeCat = cat; document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active")); btn.classList.add("active"); renderStore(); }
+    function addCredits() { const u = getUser(); if (!u) return requireAuth(); const amt = Math.max(10, Number(document.getElementById("credit-amount").value || 0)); u.credits += amt; db.recentCredits.unshift({ player: u.nick, amount: amt + " kredi" }); NovarisDB.log(db, u.nick, amt + " kredi yükledi."); NovarisDB.save(db); render(); toast("+" + amt + " kredi yüklendi."); }
+    function addCart(id) { const p = db.products.find(x => x.id === id); if (!p) return; cart.push(p); renderStore(); toast(p.name + " sepete eklendi."); }
+    function checkoutCart() { const u = getUser(); if (!u) return requireAuth(); if (!cart.length) return toast("Sepet boş."); const total = cart.reduce((s, x) => s + x.price, 0); if (u.credits < total) return toast("Yetersiz kredi."); u.credits -= total; cart.forEach(x => { u.chest.push(x.name); db.recentOrders.unshift({ player: u.nick, item: x.name }); NovarisDB.log(db, u.nick, x.name + " satın aldı."); }); cart = []; NovarisDB.save(db); render(); toast("Eşyalar sandığında."); }
+    function useChest(i) { const u = getUser(); if (!u) return; const item = u.chest.splice(i, 1)[0]; NovarisDB.log(db, u.nick, item + " kullandı."); NovarisDB.save(db); render(); toast(item + " kullanıldı."); }
+
+    function openAppForm(type) {
+      const u = getUser(); if (!u) return requireAuth();
+      const isRehber = type === "rehber";
+      const formName = isRehber ? "Deneme Rehber Başvuru Formu" : "D.AAC Başvuru Formu";
+      const q2 = isRehber ? "Sohbette spam ve küfür durumlarında nasıl müdahale edersin?" : "Hile şüphesinde hangi kayıt ve kontrol adımlarını izlersin?";
+      const card = document.getElementById("app-form-card");
+      card.style.display = "block";
+      card.innerHTML = `
+        <div class="card-head"><span>${formName}</span><button class="chip" onclick="document.getElementById('app-form-card').style.display='none'">Kapat</button></div>
+        <div class="field"><label>Discord Kullanıcı Adı</label><input id="af-dc" placeholder="ornek_dc" /></div>
+        <div class="field"><label>Günlük Aktiflik Süresi</label><input id="af-act" placeholder="Örn: 3-4 saat" /></div>
+        <div class="field"><label>${q2}</label><textarea id="af-ans" rows="4"></textarea></div>
+        <button class="btn-acc" onclick="submitApp('${esc(formName)}')">Başvuruyu Gönder</button>
+      `;
+      card.scrollIntoView({ behavior: "smooth" });
+    }
+    function submitApp(formName) {
+      const u = getUser(); if (!u) return requireAuth();
+      const dc = document.getElementById("af-dc").value.trim() || "-";
+      const act = document.getElementById("af-act").value.trim() || "-";
+      const ans = document.getElementById("af-ans").value.trim() || "-";
+      db.applications.unshift({ form: formName, player: u.nick, dc, act, ans, status: "Beklemede" });
+      NovarisDB.log(db, u.nick, formName + " gönderdi.");
+      NovarisDB.save(db);
+      document.getElementById("app-form-card").style.display = "none";
+      toast("Başvurun kaydedildi.");
+    }
 
     function openGiftModal() {
       const u = getUser(); if (!u) return requireAuth();
@@ -208,13 +235,20 @@
         db.redeemedByUser[u.nick] = db.redeemedByUser[u.nick] || [];
         if (db.redeemedByUser[u.nick].includes(code)) return toast("Kod zaten kullanıldı.");
         db.redeemedByUser[u.nick].push(code); u.credits += db.giftCodes[code];
-        NovarisDB.log(db, u.nick, code + " hediye kodunu kullandı."); NovarisDB.save(db); closeModal(); render(); toast("+" + db.giftCodes[code] + " kredi!");
+        NovarisDB.log(db, u.nick, code + " kodunu kullandı."); NovarisDB.save(db); closeModal(); render(); toast("+" + db.giftCodes[code] + " kredi!");
       };
       document.getElementById("modal-bg").classList.add("open");
     }
-
-    function openApp(form) { const u = getUser(); if (!u) return requireAuth(); document.getElementById("m-title").textContent = form; document.getElementById("m-body").innerHTML = `<div class="field"><label>Discord</label><input id="app-dc" placeholder="falconr7" /></div><div class="field"><label>Not</label><textarea id="app-note" rows="3"></textarea></div>`; document.getElementById("m-ok").onclick = () => { db.applications.unshift({ form, player: u.nick, dc: document.getElementById("app-dc").value || "-", status: "Beklemede" }); NovarisDB.log(db, u.nick, form + " başvurusu yaptı."); NovarisDB.save(db); closeModal(); toast("Başvuru gönderildi."); }; document.getElementById("modal-bg").classList.add("open"); }
-    function openTicket() { const u = getUser(); if (!u) return requireAuth(); document.getElementById("m-title").textContent = "Yeni Destek Talebi"; document.getElementById("m-body").innerHTML = `<div class="field"><label>Konu</label><input id="tk-sub" /></div>`; document.getElementById("m-ok").onclick = () => { db.tickets.unshift({ player: u.nick, subject: document.getElementById("tk-sub").value || "Destek", status: "Açık", reply: "-" }); NovarisDB.log(db, u.nick, "Destek talebi açtı."); NovarisDB.save(db); closeModal(); render(); toast("Talep açıldı."); }; document.getElementById("modal-bg").classList.add("open"); }
+    function openTicket() {
+      const u = getUser(); if (!u) return requireAuth();
+      document.getElementById("m-title").textContent = "Yeni Destek Talebi";
+      document.getElementById("m-body").innerHTML = `<div class="field"><label>Konu</label><input id="tk-sub" /></div>`;
+      document.getElementById("m-ok").onclick = () => {
+        db.tickets.unshift({ player: u.nick, subject: document.getElementById("tk-sub").value || "Destek", status: "Açık", reply: "-" });
+        NovarisDB.log(db, u.nick, "Destek talebi açtı."); NovarisDB.save(db); closeModal(); render(); toast("Talep açıldı.");
+      };
+      document.getElementById("modal-bg").classList.add("open");
+    }
 
     function applyTheme() {
       document.documentElement.style.setProperty("--font", db.theme.fontFamily);
@@ -233,33 +267,32 @@
       document.getElementById("ticker").textContent = db.theme.announcement;
     }
 
+    function renderStore() {
+      const u = getUser();
+      document.getElementById("my-credits").textContent = (u ? u.credits : 0) + " kredi";
+      const list = activeCat === "Tümü" ? db.products : db.products.filter(p => p.cat === activeCat);
+      document.getElementById("store-grid").innerHTML = list.map(p => `<div class="card"><div class="card-head"><span>${esc(p.name)}</span><span class="badge">${esc(p.tag)}</span></div><p style="color:var(--muted);margin-bottom:10px;">${esc(p.desc)}</p><strong style="display:block;margin-bottom:10px;">${Number(p.price)} kredi</strong><button class="btn-acc" onclick="addCart('${esc(p.id)}')">Sepete Ekle</button></div>`).join("");
+      document.getElementById("cart-box").innerHTML = cart.length ? cart.map(c => `<div class="feed-row"><span>${esc(c.name)}</span><strong>${c.price} kredi</strong></div>`).join("") : `<p style="color:var(--muted);">Sepet boş.</p>`;
+      document.getElementById("chest-box").innerHTML = u && u.chest.length ? u.chest.map((item, i) => `<div class="feed-row"><span>${esc(item)}</span><button class="btn-acc" onclick="useChest(${i})">Kullan</button></div>`).join("") : `<p style="color:var(--muted);">Sandık boş.</p>`;
+    }
+
     function render() {
       applyTheme();
       const u = getUser();
       document.getElementById("auth-area").innerHTML = u
-        ? `<span class="chip">${esc(u.nick)} • ${u.credits} kredi</span><button class="chip" onclick="logout()">Çıkış</button>`
+        ? `<span class="chip"><img class="skin-head" style="width:22px;height:22px;" src="${avatar(u.nick)}" />${esc(u.nick)} • ${u.credits} kredi</span><button class="chip" onclick="logout()">Çıkış</button>`
         : `<a class="btn-acc" href="login.html">Giriş Yap</a>`;
       document.getElementById("reg-count").textContent = db.users.length;
-      document.getElementById("my-credits").textContent = (u ? u.credits : 0) + " kredi";
-
-      document.getElementById("home-credits").innerHTML = db.recentCredits.length
-        ? db.recentCredits.slice(0, 5).map(r => `<div class="feed-row"><div class="player"><img src="${esc(db.theme.logoUrl)}" /><span>${esc(r.player)}</span></div><strong style="color:var(--accent);">${esc(r.amount)}</strong></div>`).join("")
-        : `<p style="color:var(--muted);">Henüz kredi yükleyen oyuncu yok.</p>`;
-      document.getElementById("home-orders").innerHTML = db.recentOrders.length
-        ? db.recentOrders.slice(0, 5).map(r => `<div class="feed-row"><div class="player"><img src="${esc(db.theme.logoUrl)}" /><span>${esc(r.player)}</span></div><span class="badge">${esc(r.item)}</span></div>`).join("")
-        : `<p style="color:var(--muted);">Henüz mağaza alışverişi yok.</p>`;
-      const top = [...db.users].sort((a, b) => (b.mined || 0) - (a.mined || 0)).slice(0, 5);
-      document.getElementById("leaderboard-box").innerHTML = top.length
-        ? top.map((p, i) => `<div class="feed-row"><span>#${i + 1} <strong>${esc(p.nick)}</strong></span><span class="badge">${Number(p.mined || 0).toLocaleString("tr-TR")} blok</span></div>`).join("")
-        : `<p style="color:var(--muted);">Henüz sıralama verisi yok.</p>`;
-      document.getElementById("store-grid").innerHTML = db.products.map(p => `<div class="card"><div class="card-head"><span>${esc(p.name)}</span><span class="badge">${esc(p.tag)}</span></div><p style="color:var(--muted);margin-bottom:10px;">${esc(p.desc)}</p><strong style="display:block;margin-bottom:10px;">${Number(p.price)} kredi</strong><button class="btn-acc" onclick="addCart('${esc(p.id)}')">Sepete Ekle</button></div>`).join("");
-      document.getElementById("cart-box").innerHTML = cart.length ? cart.map(c => `<div class="feed-row"><span>${esc(c.name)}</span><strong>${c.price} kredi</strong></div>`).join("") : `<p style="color:var(--muted);">Sepet boş.</p>`;
-      document.getElementById("chest-box").innerHTML = u && u.chest.length ? u.chest.map((item, i) => `<div class="feed-row"><span>${esc(item)}</span><button class="btn-acc" onclick="useChest(${i})">Kullan</button></div>`).join("") : `<p style="color:var(--muted);">Sandık boş.</p>`;
+      document.getElementById("home-credits").innerHTML = db.recentCredits.length ? db.recentCredits.slice(0, 5).map(r => `<div class="feed-row"><div class="player"><img src="${avatar(r.player)}" /><span>${esc(r.player)}</span></div><strong style="color:var(--accent);">${esc(r.amount)}</strong></div>`).join("") : `<p style="color:var(--muted);">Henüz kredi yükleyen yok.</p>`;
+      document.getElementById("home-orders").innerHTML = db.recentOrders.length ? db.recentOrders.slice(0, 5).map(r => `<div class="feed-row"><div class="player"><img src="${avatar(r.player)}" /><span>${esc(r.player)}</span></div><span class="badge">${esc(r.item)}</span></div>`).join("") : `<p style="color:var(--muted);">Henüz alışveriş yok.</p>`;
+      const topCredits = [...db.users].sort((a, b) => (b.credits || 0) - (a.credits || 0)).slice(0, 5);
+      document.getElementById("credit-leaderboard").innerHTML = topCredits.length ? topCredits.map((p, i) => `<div class="feed-row"><div class="player"><span>#${i + 1}</span><img src="${avatar(p.nick)}" /><strong>${esc(p.nick)}</strong></div><span class="badge">${Number(p.credits || 0).toLocaleString("tr-TR")} kredi</span></div>`).join("") : `<p style="color:var(--muted);">Henüz kayıtlı oyuncu yok.</p>`;
+      renderStore();
       document.getElementById("dl-box").innerHTML = db.downloads.length ? db.downloads.map(d => `<div class="feed-row"><strong>${esc(d.name)}</strong><a class="btn-acc" href="${esc(d.url)}" target="_blank">İndir</a></div>`).join("") : `<p style="color:var(--muted);">Henüz dosya yok.</p>`;
       document.getElementById("tk-box").innerHTML = db.tickets.length ? db.tickets.map(t => `<div class="feed-row"><div><strong>${esc(t.player)}</strong> — ${esc(t.subject)}<div style="color:var(--muted);font-size:0.82rem;">Yanıt: ${esc(t.reply)}</div></div><span class="badge">${esc(t.status)}</span></div>`).join("") : `<p style="color:var(--muted);">Talep yok.</p>`;
     }
 
-    syncSummary(); render();
+    render();
     fetch("https://api.mcsrvstat.us/3/" + encodeURIComponent(db.theme.serverIp)).then(r => r.json()).then(d => {
       document.getElementById("online-text").textContent = d && d.online && d.players ? d.players.online + " oyuncu çevrimiçi" : "Sunucu kapalı / beklemede";
     }).catch(() => {});
