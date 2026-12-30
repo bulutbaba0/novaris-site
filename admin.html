@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Novaris Craft — Yönetim Paneli</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * { box-sizing:border-box; margin:0; padding:0; }
     body { font-family:"Segoe UI",system-ui,sans-serif; background:#040b14; color:#f8fafc; min-height:100vh; }
     .layout { display:grid; grid-template-columns:240px 1fr; min-height:100vh; }
     aside { background:#071222; border-right:1px solid rgba(34,211,238,0.2); padding:20px; display:flex; flex-direction:column; gap:8px; }
@@ -34,22 +34,22 @@
     <div class="card lock">
       <img src="logo.png" style="width:74px;height:74px;border-radius:16px;object-fit:cover;margin-bottom:12px;" />
       <h2>Novaris Admin</h2>
-      <p style="color:#94a3b8;margin:8px 0 12px;">PIN: <code>ASHHASHSAHASHASHA</code></p>
-      <div class="field"><input id="pin" type="password" value="ASHHASHSAHASHASHA" onkeydown="if(event.key==='Enter')unlock()" /></div>
+      <p style="color:#94a3b8;margin:8px 0 12px;">PIN kodunu gir</p>
+      <div class="field"><input id="pin" type="password" placeholder="PIN" onkeydown="if(event.key==='Enter')unlock()" /></div>
       <button class="btn" style="width:100%;" onclick="unlock()">Giriş Yap</button>
     </div>
   </div>
 
   <div class="layout" id="panel" style="display:none;">
     <aside>
-      <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;"><img src="logo.png" style="width:36px;height:36px;border-radius:9px;object-fit:cover;" /><strong>Admin v4</strong></div>
-      <button class="active" data-t="overview" onclick="setTab('overview',this)">Genel Bakış</button>
-      <button data-t="theme" onclick="setTab('theme',this)">Tema &amp; Görünüm</button>
-      <button data-t="users" onclick="setTab('users',this)">Oyuncular &amp; Kredi</button>
-      <button data-t="store" onclick="setTab('store',this)">Mağaza &amp; Kodlar</button>
-      <button data-t="ops" onclick="setTab('ops',this)">Başvuru &amp; Destek</button>
-      <button data-t="logs" onclick="setTab('logs',this)">Log &amp; Yedek</button>
-      <a href="index.html">← Oyuncu Sitesi</a>
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;"><img src="logo.png" style="width:36px;height:36px;border-radius:9px;object-fit:cover;" /><strong>Admin v5</strong></div>
+      <button class="active" onclick="setTab('overview',this)">Genel Bakış</button>
+      <button onclick="setTab('theme',this)">Tema &amp; Görünüm</button>
+      <button onclick="setTab('users',this)">Oyuncular &amp; Kredi</button>
+      <button onclick="setTab('store',this)">Mağaza &amp; Kodlar</button>
+      <button onclick="setTab('ops',this)">Başvuru &amp; Destek</button>
+      <button onclick="setTab('logs',this)">Log &amp; Yedek</button>
+      <a href="index.html">← Siteye Dön</a>
     </aside>
 
     <main>
@@ -64,6 +64,7 @@
             <div class="field"><label>Yazı Stili</label><select id="t-font"><option value='"Segoe UI",system-ui,sans-serif'>Modern Sans</option><option value="Trebuchet MS,sans-serif">Gaming Trebuchet</option><option value="Verdana,sans-serif">Verdana</option><option value="Georgia,serif">Serif</option></select></div>
             <div class="field"><label>Ana Vurgu Rengi</label><input id="t-acc" type="color" /></div>
             <div class="field"><label>İkincil Renk</label><input id="t-sec" type="color" /></div>
+            <div class="field"><label>Arka Plan Karartma (0.3 - 0.95)</label><input id="t-ov" type="number" step="0.05" min="0.3" max="0.95" /></div>
           </div>
           <div>
             <div class="field"><label>Logo URL / Dosya</label><input id="t-logo" /></div>
@@ -117,30 +118,32 @@
     const esc = NovarisDB.esc;
     let db = NovarisDB.load();
     function unlock() {
-      const val = (document.getElementById("pin").value || "").trim();
-      if (val === NovarisDB.ADMIN_PIN) { document.getElementById("lock").style.display = "none"; document.getElementById("panel").style.display = "grid"; render(); }
-      else alert("Hatalı PIN");
+      if ((document.getElementById("pin").value || "").trim() === NovarisDB.ADMIN_PIN) {
+        document.getElementById("lock").style.display = "none";
+        document.getElementById("panel").style.display = "grid";
+        render();
+      } else alert("Hatalı PIN");
     }
     function setTab(t, btn) { document.querySelectorAll(".tab").forEach(s => s.classList.remove("active")); document.getElementById("tab-" + t).classList.add("active"); document.querySelectorAll("aside button").forEach(b => b.classList.remove("active")); btn.classList.add("active"); }
     function save() { NovarisDB.save(db); render(); }
     function quickAnn() { db.theme.announcement = document.getElementById("q-ann").value; NovarisDB.log(db, "Admin", "Duyuru güncellendi."); save(); alert("Güncellendi."); }
-    function saveTheme() { db.theme.fontFamily = document.getElementById("t-font").value; db.theme.accent = document.getElementById("t-acc").value; db.theme.secondary = document.getElementById("t-sec").value; db.theme.logoUrl = document.getElementById("t-logo").value || "logo.png"; db.theme.bgUrl = document.getElementById("t-bg").value; db.theme.serverIp = document.getElementById("t-ip").value || "novariscraft.mangoohost.live"; db.theme.discordUrl = document.getElementById("t-dc").value; NovarisDB.log(db, "Admin", "Tema kaydedildi."); save(); alert("Tema kaydedildi."); }
+    function saveTheme() { db.theme.fontFamily = document.getElementById("t-font").value; db.theme.accent = document.getElementById("t-acc").value; db.theme.secondary = document.getElementById("t-sec").value; db.theme.overlayOpacity = Number(document.getElementById("t-ov").value || 0.86); db.theme.logoUrl = document.getElementById("t-logo").value || "logo.png"; db.theme.bgUrl = document.getElementById("t-bg").value; db.theme.serverIp = document.getElementById("t-ip").value || "novariscraft.mangoohost.live"; db.theme.discordUrl = document.getElementById("t-dc").value; NovarisDB.log(db, "Admin", "Tema kaydedildi."); save(); alert("Tema kaydedildi."); }
     function saveUser() { const u = db.users.find(x => x.nick === document.getElementById("u-sel").value); if (!u) return; u.credits = Number(document.getElementById("u-cr").value || 0); u.mined = Number(document.getElementById("u-mined").value || 0); NovarisDB.log(db, "Admin", u.nick + " güncellendi."); save(); alert("Kaydedildi."); }
     function addProd() { const name = document.getElementById("p-name").value.trim(), price = Number(document.getElementById("p-price").value || 0), desc = document.getElementById("p-desc").value.trim() || "BoxMining paketi"; if (!name || !price) return; db.products.push({ id: "p_" + Date.now(), name, price, tag: "YENİ", desc }); NovarisDB.log(db, "Admin", name + " eklendi."); save(); }
     function addGift() { const code = document.getElementById("g-code").value.trim().toUpperCase(), val = Number(document.getElementById("g-val").value || 0); if (!code || !val) return; db.giftCodes[code] = val; NovarisDB.log(db, "Admin", code + " kodu eklendi."); save(); }
     function addDl() { const name = document.getElementById("d-name").value.trim(), url = document.getElementById("d-url").value.trim(); if (!name || !url) return; db.downloads.unshift({ name, url }); NovarisDB.log(db, "Admin", name + " indirmesi eklendi."); save(); }
     function setApp(i, st) { db.applications[i].status = st; NovarisDB.log(db, "Admin", db.applications[i].player + " -> " + st); save(); }
     function replyTk(i) { const r = prompt("Yanıt:"); if (r !== null) { db.tickets[i].reply = r; db.tickets[i].status = "Yanıtlandı"; save(); } }
-    function exportDb() { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(db, null, 2)], { type: "application/json" })); a.download = "novaris-v4.json"; a.click(); }
+    function exportDb() { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(db, null, 2)], { type: "application/json" })); a.download = "novaris-v5.json"; a.click(); }
     function importDb(e) { const f = e.target.files[0]; if (!f) return; f.text().then(t => { db = { ...NovarisDB.defaults(), ...JSON.parse(t) }; save(); alert("Yüklendi."); }); }
     function resetDb() { localStorage.removeItem(NovarisDB.KEY); db = NovarisDB.load(); render(); }
 
     function render() {
       document.getElementById("stats").innerHTML = `<div class="stat"><small>Oyuncu</small><strong>${db.users.length}</strong></div><div class="stat"><small>Ürün</small><strong>${db.products.length}</strong></div><div class="stat"><small>Başvuru</small><strong>${db.applications.length}</strong></div><div class="stat"><small>Talep</small><strong>${db.tickets.length}</strong></div>`;
       document.getElementById("q-ann").value = db.theme.announcement;
-      document.getElementById("t-font").value = db.theme.fontFamily; document.getElementById("t-acc").value = db.theme.accent; document.getElementById("t-sec").value = db.theme.secondary;
+      document.getElementById("t-font").value = db.theme.fontFamily; document.getElementById("t-acc").value = db.theme.accent; document.getElementById("t-sec").value = db.theme.secondary; document.getElementById("t-ov").value = db.theme.overlayOpacity ?? 0.86;
       document.getElementById("t-logo").value = db.theme.logoUrl; document.getElementById("t-bg").value = db.theme.bgUrl; document.getElementById("t-ip").value = db.theme.serverIp; document.getElementById("t-dc").value = db.theme.discordUrl;
-      const sel = document.getElementById("u-sel"); sel.innerHTML = db.users.map(u => `<option value="${esc(u.nick)}">${esc(u.nick)}</option>`).join("");
+      const sel = document.getElementById("u-sel"); sel.innerHTML = db.users.map(u => `<option value="${esc(u.nick)}">${esc(u.nick)}</option>`).join("") || `<option value="">Oyuncu yok</option>`;
       const cur = db.users.find(x => x.nick === sel.value) || db.users[0]; if (cur) { document.getElementById("u-cr").value = cur.credits; document.getElementById("u-mined").value = cur.mined || 0; }
       document.getElementById("p-list").innerHTML = db.products.map((p, i) => `<div class="row"><span>${esc(p.name)} (${p.price})</span><button class="btn-ghost" onclick="db.products.splice(${i},1);save();">Sil</button></div>`).join("");
       document.getElementById("g-list").innerHTML = Object.entries(db.giftCodes).map(([k, v]) => `<div class="row"><strong>${esc(k)}</strong><span>${v} kredi</span></div>`).join("");
