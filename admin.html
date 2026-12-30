@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Novaris Craft — Yönetim Paneli</title>
+  <link rel="icon" type="image/png" href="logo.png" />
+  <style>
+    :root { --bg:#040b14; --card:#0a1628; --card-2:#0f203a; --border:rgba(45,212,191,0.25); --cyan:#22d3ee; --text:#f1f5f9; --muted:#94a3b8; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:"Segoe UI",system-ui,sans-serif; background:var(--bg); color:var(--text); min-height:100vh; }
+    .container { max-width:1160px; margin:0 auto; padding:24px 20px; }
+    .topbar { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; padding-bottom:18px; border-bottom:1px solid rgba(148,163,184,0.16); margin-bottom:22px; }
+    .brand { display:flex; align-items:center; gap:10px; font-weight:900; }
+    .brand img { width:38px; height:38px; border-radius:10px; object-fit:cover; }
+    .btn { background:linear-gradient(135deg,#10b981,#06b6d4); color:#041019; border:0; border-radius:10px; padding:9px 14px; font-weight:800; cursor:pointer; text-decoration:none; }
+    .btn-ghost { background:var(--card-2); color:#e2e8f0; border:1px solid var(--border); border-radius:10px; padding:9px 14px; font-weight:700; cursor:pointer; text-decoration:none; }
+    .grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:16px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:20px; margin-bottom:16px; }
+    .card h3 { margin-bottom:12px; font-size:1.05rem; }
+    .field { display:grid; gap:6px; margin-bottom:10px; }
+    .field input { width:100%; padding:10px 12px; border-radius:10px; border:1px solid var(--border); background:#061020; color:#fff; }
+    .row { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; background:var(--card-2); padding:12px 14px; border-radius:10px; margin-bottom:8px; }
+    .lock { max-width:400px; margin:90px auto; text-align:center; }
+  </style>
+</head>
+<body>
+  <div class="container" id="lock-screen">
+    <div class="card lock">
+      <img src="logo.png" style="width:72px;height:72px;border-radius:18px;margin-bottom:12px;" />
+      <h2>Yönetim Paneli</h2>
+      <p style="color:var(--muted);margin:8px 0 14px;">Yetkili PIN kodunu gir (varsayılan: <code>novaris2026</code>)</p>
+      <div class="field"><input id="pin-in" type="password" placeholder="PIN" /></div>
+      <button class="btn" style="width:100%;" onclick="unlock()">Giriş Yap</button>
+    </div>
+  </div>
+
+  <div class="container" id="panel" style="display:none;">
+    <div class="topbar">
+      <div class="brand"><img src="logo.png" /><span>Novaris Craft — Yönetim Paneli</span></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a class="btn-ghost" href="index.html">Oyuncu Sitesine Dön</a>
+        <button class="btn-ghost" onclick="resetDb()">Varsayılana Sıfırla</button>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Oyuncu &amp; Kredi Yönetimi</h3>
+        <div class="field"><label>Oyuncu Nick</label><input id="p-nick" /></div>
+        <div class="field"><label>Bakiye (Kredi)</label><input id="p-credits" type="number" /></div>
+        <button class="btn" onclick="savePlayer()">Kaydet</button>
+      </div>
+
+      <div class="card">
+        <h3>Yeni İndirme Linki Ekle</h3>
+        <div class="field"><label>Dosya Adı</label><input id="d-name" placeholder="Novaris Launcher v1.0" /></div>
+        <div class="field"><label>İndirme URL</label><input id="d-url" placeholder="https://..." /></div>
+        <button class="btn" onclick="addDownload()">Ekle</button>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card"><h3>Başvurular</h3><div id="apps-box"></div></div>
+      <div class="card"><h3>Destek Talepleri</h3><div id="tickets-box"></div></div>
+    </div>
+  </div>
+
+  <script src="novaris-data.js"></script>
+  <script>
+    let db = NovarisDB.load();
+    function unlock() {
+      if (document.getElementById("pin-in").value === db.adminPin) {
+        document.getElementById("lock-screen").style.display = "none";
+        document.getElementById("panel").style.display = "block";
+        render();
+      } else alert("Hatalı PIN");
+    }
+    function savePlayer() {
+      db.nick = document.getElementById("p-nick").value.trim() || "BTRC";
+      db.credits = Number(document.getElementById("p-credits").value || 0);
+      NovarisDB.save(db); alert("Kaydedildi.");
+    }
+    function addDownload() {
+      const name = document.getElementById("d-name").value.trim();
+      const url = document.getElementById("d-url").value.trim();
+      if (!name || !url) return;
+      db.downloads.unshift({ name, url });
+      NovarisDB.save(db); render();
+    }
+    function setAppStatus(i, status) { db.applications[i].status = status; NovarisDB.save(db); render(); }
+    function replyTicket(i) {
+      const r = prompt("Yanıt yaz:");
+      if (r !== null) { db.tickets[i].reply = r; db.tickets[i].status = "Yanıtlandı"; NovarisDB.save(db); render(); }
+    }
+    function resetDb() { localStorage.removeItem(NovarisDB.KEY); db = NovarisDB.load(); render(); }
+    function render() {
+      document.getElementById("p-nick").value = db.nick;
+      document.getElementById("p-credits").value = db.credits;
+      document.getElementById("apps-box").innerHTML = db.applications.map((a, i) =>
+        `<div class="row"><div><strong>${a.player}</strong> — ${a.form} <em>(${a.status})</em></div><div style="display:flex;gap:6px;"><button class="btn" onclick="setAppStatus(${i},'Onaylandı')">Onayla</button><button class="btn-ghost" onclick="setAppStatus(${i},'Reddedildi')">Red</button></div></div>`
+      ).join("") || "<p style='color:var(--muted)'>Başvuru yok.</p>";
+      document.getElementById("tickets-box").innerHTML = db.tickets.map((t, i) =>
+        `<div class="row"><div><strong>${t.subject}</strong> — ${t.status}<div style="color:var(--muted);font-size:0.82rem;">${t.reply}</div></div><button class="btn" onclick="replyTicket(${i})">Yanıtla</button></div>`
+      ).join("") || "<p style='color:var(--muted)'>Talep yok.</p>";
+    }
+  </script>
+</body>
+</html>
