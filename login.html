@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Novaris Craft — Giriş Yap</title>
+  <style>
+    :root { --accent:#8b5cf6; --accent-2:#22d3ee; --font:"Segoe UI",system-ui,sans-serif; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body {
+      font-family:var(--font); color:#f8fafc; min-height:100vh;
+      display:grid; place-items:center; padding:24px;
+      background:
+        radial-gradient(circle at 50% 25%, rgba(139,92,246,0.28), transparent 48%),
+        linear-gradient(rgba(9,6,20,0.72), rgba(5,8,18,0.92)),
+        url("logo.png") center/cover no-repeat fixed;
+    }
+    .back {
+      position:fixed; top:18px; left:18px; display:inline-flex; align-items:center; gap:8px;
+      background:rgba(15,12,30,0.75); border:1px solid rgba(255,255,255,0.14); color:#e2e8f0;
+      text-decoration:none; padding:9px 14px; border-radius:10px; font-weight:700; font-size:0.88rem; backdrop-filter:blur(8px);
+    }
+    .back:hover { border-color:var(--accent-2); color:#fff; }
+    .wrap { width:100%; max-width:430px; display:flex; flex-direction:column; align-items:center; }
+    .logo { width:72px; height:72px; border-radius:18px; object-fit:cover; margin-bottom:18px; border:1px solid rgba(255,255,255,0.2); box-shadow:0 0 36px rgba(139,92,246,0.45); }
+    .card {
+      width:100%; background:rgba(18,14,32,0.88); backdrop-filter:blur(16px);
+      border:1px solid rgba(255,255,255,0.1); border-radius:18px; padding:30px 28px;
+      box-shadow:0 28px 80px rgba(0,0,0,0.65);
+    }
+    h1 { text-align:center; font-size:1.55rem; font-weight:800; margin-bottom:6px; }
+    .sub { text-align:center; color:#94a3b8; font-size:0.88rem; margin-bottom:22px; }
+    .field { margin-bottom:15px; }
+    .label-row { display:flex; justify-content:space-between; align-items:center; margin-bottom:7px; }
+    label { font-size:0.74rem; letter-spacing:0.08em; text-transform:uppercase; color:#cbd5e1; font-weight:700; }
+    .link-sm { background:none; border:0; color:#a78bfa; font-size:0.78rem; cursor:pointer; font-weight:600; }
+    .input-wrap { position:relative; }
+    input[type="text"], input[type="password"] {
+      width:100%; padding:12px 42px 12px 13px; border-radius:10px;
+      border:1px solid rgba(255,255,255,0.12); background:rgba(9,8,18,0.85); color:#fff; font-size:0.95rem;
+    }
+    input:focus { outline:none; border-color:var(--accent); }
+    .eye { position:absolute; right:10px; top:50%; transform:translateY(-50%); background:none; border:0; color:#94a3b8; cursor:pointer; font-size:1rem; }
+    .check { display:flex; align-items:center; gap:8px; font-size:0.84rem; color:#cbd5e1; margin-bottom:18px; cursor:pointer; }
+    .btn {
+      width:100%; padding:13px; border:0; border-radius:10px; cursor:pointer;
+      background:linear-gradient(90deg, #7c3aed, #8b5cf6); color:#fff; font-weight:800; letter-spacing:0.06em; text-transform:uppercase;
+    }
+    .btn:hover { filter:brightness(1.08); }
+    .switch { text-align:center; margin-top:18px; font-size:0.86rem; color:#94a3b8; }
+    .switch button { background:none; border:0; color:#a78bfa; font-weight:700; cursor:pointer; }
+    .msg { margin-top:12px; text-align:center; font-size:0.85rem; min-height:20px; color:#f87171; }
+    .msg.ok { color:#4ade80; }
+    .foot { margin-top:18px; font-size:0.74rem; color:#64748b; }
+  </style>
+</head>
+<body>
+  <a class="back" href="index.html">← Anasayfa</a>
+  <div class="wrap">
+    <img class="logo js-logo" src="logo.png" alt="Novaris Craft" />
+    <div class="card">
+      <h1 id="title">Giriş Yap</h1>
+      <p class="sub" id="sub">Hesabınıza erişmek için oturum açın.</p>
+      <form onsubmit="submitAuth(event)">
+        <div class="field">
+          <div class="label-row"><label for="nick">Kullanıcı Adı</label></div>
+          <div class="input-wrap"><input id="nick" type="text" placeholder="Kullanıcı adını girin" required /></div>
+        </div>
+        <div class="field">
+          <div class="label-row">
+            <label for="pass">Şifre</label>
+            <button type="button" class="link-sm" onclick="forgotPass()">Şifremi Unuttum</button>
+          </div>
+          <div class="input-wrap">
+            <input id="pass" type="password" placeholder="••••••••" required />
+            <button type="button" class="eye" onclick="toggleEye()">👁</button>
+          </div>
+        </div>
+        <label class="check"><input id="rem" type="checkbox" checked /> Beni hatırla</label>
+        <button class="btn" id="submit-btn" type="submit">Giriş Yap</button>
+      </form>
+      <div class="switch" id="switch-box">Hesabınız yok mu? <button type="button" onclick="setMode('register')">Kayıt Ol</button></div>
+      <div class="msg" id="msg"></div>
+    </div>
+    <div class="foot">Novaris Craft BoxMining • Oyuncu Hesap Sistemi</div>
+  </div>
+
+  <script src="novaris-data.js"></script>
+  <script>
+    let mode = "login";
+    const db = NovarisDB.load();
+    document.documentElement.style.setProperty("--font", db.theme.fontFamily);
+    document.querySelectorAll(".js-logo").forEach(i => i.src = db.theme.logoUrl || "logo.png");
+    if (db.theme.bgUrl) document.body.style.backgroundImage = `linear-gradient(rgba(9,6,20,0.72),rgba(5,8,18,0.92)),url("${db.theme.bgUrl}")`;
+
+    function setMode(m) {
+      mode = m;
+      document.getElementById("title").textContent = m === "login" ? "Giriş Yap" : "Kayıt Ol";
+      document.getElementById("sub").textContent = m === "login" ? "Hesabınıza erişmek için oturum açın." : "Yeni Novaris Craft oyuncu hesabı oluşturun.";
+      document.getElementById("submit-btn").textContent = m === "login" ? "Giriş Yap" : "Kayıt Ol";
+      document.getElementById("switch-box").innerHTML = m === "login"
+        ? 'Hesabınız yok mu? <button type="button" onclick="setMode(\'register\')">Kayıt Ol</button>'
+        : 'Zaten hesabın var mı? <button type="button" onclick="setMode(\'login\')">Giriş Yap</button>';
+      document.getElementById("msg").textContent = "";
+    }
+    function toggleEye() {
+      const i = document.getElementById("pass");
+      i.type = i.type === "password" ? "text" : "password";
+    }
+    function forgotPass() {
+      const msg = document.getElementById("msg");
+      msg.className = "msg";
+      msg.textContent = "Şifre sıfırlama için Discord üzerinden yetkili bilet açın.";
+    }
+    function submitAuth(e) {
+      e.preventDefault();
+      const data = NovarisDB.load();
+      const nick = document.getElementById("nick").value.trim();
+      const pass = document.getElementById("pass").value;
+      const rem = document.getElementById("rem").checked;
+      const msg = document.getElementById("msg");
+      if (nick.length < 3) { msg.className = "msg"; msg.textContent = "Kullanıcı adı en az 3 karakter olmalı."; return; }
+
+      let u = data.users.find(x => x.nick.toLowerCase() === nick.toLowerCase());
+      if (mode === "register") {
+        if (u) { msg.className = "msg"; msg.textContent = "Bu kullanıcı adı zaten kayıtlı."; return; }
+        u = { nick, pass, credits: 0, mined: 0, chest: [], createdAt: new Date().toLocaleDateString("tr-TR") };
+        data.users.push(u);
+        NovarisDB.log(data, nick, "Yeni oyuncu hesabı oluşturdu.");
+      } else {
+        if (!u || u.pass !== pass) { msg.className = "msg"; msg.textContent = "Kullanıcı adı veya şifre hatalı."; return; }
+        NovarisDB.log(data, u.nick, "Giriş yaptı.");
+      }
+      data.session = { nick: u.nick, remember: rem };
+      NovarisDB.save(data);
+      msg.className = "msg ok";
+      msg.textContent = "Başarılı! Yönlendiriliyor...";
+      setTimeout(() => location.href = "index.html", 500);
+    }
+  </script>
+</body>
+</html>
