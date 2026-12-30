@@ -1,10 +1,14 @@
 window.NovarisDB = {
-  KEY: "novaris_craft_db_v5",
+  KEY: "novaris_craft_db_v6",
   ADMIN_PIN: "ASHHASHSAHASHASHA",
   esc(v) {
     return String(v ?? "").replace(/[&<>"']/g, m => ({
       "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
     }[m]));
+  },
+  avatar(nick) {
+    const clean = encodeURIComponent(String(nick || "Steve").trim() || "Steve");
+    return `https://mc-heads.net/avatar/${clean}/40`;
   },
   defaults() {
     return {
@@ -18,22 +22,22 @@ window.NovarisDB = {
         serverIp: "novariscraft.mangoohost.live",
         version: "1.21.4 - 1.21.11",
         discordUrl: "https://discord.gg/XCDTTQDfeR",
-        announcement: "Novaris Craft BoxMining aktif! Hesabını aç, kredi yükle, kasaları diz."
+        announcement: "Novaris Craft aktif! Hesabını aç, kredi yükle, sıralamada zirveye çık."
       },
-      session: null, // { nick, remember }
+      session: null,
       users: [],
-      giftCodes: {
-        NOVARIS100: 100,
-        BOXMINING250: 250
-      },
+      giftCodes: { NOVARIS100: 100, NOVAVIP250: 250 },
       redeemedByUser: {},
       recentCredits: [],
       recentOrders: [],
       products: [
-        { id: "vip", name: "BoxMining VIP", price: 150, tag: "POPÜLER", desc: "Özel etiket, haftalık maden kasası ve geniş kit." },
-        { id: "key5", name: "Kit Kasa Anahtarı x5", price: 90, tag: "BOX", desc: "Nadir kazma/zırh şansı ve anında teslimat." },
-        { id: "pick", name: "Özel Kazma Kasası", price: 120, tag: "BOXMINING", desc: "Yüksek verimli kazma ve kozmetik dropları." },
-        { id: "booster", name: "2x Maden Booster", price: 200, tag: "BOOST", desc: "BoxMining alanında ekstra kazım ve kredi desteği." }
+        { id: "vip", name: "VIP", cat: "VIP", price: 80, tag: "VIP", desc: "Özel etiket, haftalık kit ve sohbet ayrıcalığı." },
+        { id: "mvip", name: "MVIP", cat: "VIP", price: 100, tag: "VIP", desc: "Genişletilmiş kit, kasa desteği ve özel renk." },
+        { id: "novavip", name: "NOVAVIP", cat: "VIP", price: 125, tag: "POPÜLER", desc: "Özel rozet, öncelikli giriş ve avantajlı kitler." },
+        { id: "novavip_plus", name: "NOVAVIP+", cat: "VIP", price: 150, tag: "PRO", desc: "Üst seviye VIP hakları, ekstra sandık ve bonus." },
+        { id: "sponsor", name: "SPONSOR", cat: "VIP", price: 350, tag: "ÖZEL", desc: "Sunucuya en üst düzey destek ve özel unvan." },
+        { id: "key5", name: "Kasa Anahtarı x5", cat: "Anahtarlar", price: 90, tag: "ANAHTAR", desc: "Kasalar için 5 adet anahtar." },
+        { id: "kit_box", name: "Özel Kit Sandığı", cat: "Kitler", price: 120, tag: "KİT", desc: "Seviye atlatan ekipman ve kozmetik seti." }
       ],
       applications: [],
       tickets: [],
